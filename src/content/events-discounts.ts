@@ -15,7 +15,7 @@ export const eventsDiscounts: Promo[] = [
       'meet.js is a media partner of SmashingConf Amsterdam 2027! Join designers, UI engineers and UX professionals on May 18–21, 2027 at Pathé Tuschinski in Amsterdam (workshops May 18 & 21, conference days May 19–20) for practical talks and hands-on sessions on design systems, modern CSS, accessibility, Figma, UX and AI-driven workflows. Use code welovecommunity for 15% off your ticket!',
     gradient: 'bg-gradient-to-r from-red-600 via-orange-500 to-amber-400',
     icon: '🐱',
-    image: '/partners/smashingconf-white.svg',
+    image: '/partners/smashingconf.svg',
     emojiRight: '🇳🇱',
     country: 'Netherlands',
     city: 'Amsterdam',
