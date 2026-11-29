@@ -123,7 +123,7 @@ export const PARTNERS = [
   },
   {
     href: 'https://smashingconf.com/',
-    src: '/partners/smashingconf-white.svg',
+    src: '/partners/smashingconf.svg',
     alt: 'SmashingConf',
   },
   {
