@@ -2,6 +2,26 @@ import { Promo } from '../types/promo';
 
 export const eventsDiscounts: Promo[] = [
   {
+    id: 'oh-my-hack-2026',
+    name: 'Oh My Hack 2026',
+    message: '10% off individual tickets with code MEETJS10!',
+    cta: '👉 Get 10% Off',
+    ticketLink:
+      'https://eventory.cc/event/oh-my-hack-2026/tickets?utm_source=meetjs&utm_medium=community_partner&utm_campaign=oh-my-hack-2026',
+    eventLink:
+      'https://omhconf.pl/?utm_source=meetjs&utm_medium=community_partner&utm_campaign=oh-my-hack-2026',
+    expiresAt: '2026-12-02T23:59:59+01:00',
+    description:
+      "meet.js is a Community Partner of Oh My Hack 2026! One of Poland's leading cybersecurity conferences takes place December 2, 2026 at PGE Narodowy in Warsaw. Topics include attacks on the Polish energy sector, mObywatel and EUDI Wallet vulnerabilities, IoT security, OSINT, and AI security challenges — with speakers from Securing, Google, Microsoft, szurek.tv, and CERT Polska. Use code MEETJS10 for an extra 10% off individual registrations!",
+    gradient: 'bg-gradient-to-r from-slate-900 via-fuchsia-700 to-teal-500',
+    icon: '🔐',
+    image: '/partners/oh-my-hack.png',
+    emojiRight: '🇵🇱',
+    country: 'Poland',
+    city: 'Warsaw',
+    discountCode: 'MEETJS10',
+  },
+  {
     id: 'smashingconf-amsterdam-2027',
     name: 'SmashingConf Amsterdam 2027',
     message: '15% off with code welovecommunity!',
