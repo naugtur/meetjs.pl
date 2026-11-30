@@ -136,4 +136,9 @@ export const PARTNERS = [
     src: '/partners/boiling-frogs.png',
     alt: 'Boiling Frogs',
   },
+  {
+    href: 'https://omhconf.pl/',
+    src: '/partners/oh-my-hack-white.png',
+    alt: 'Oh My Hack',
+  },
 ];

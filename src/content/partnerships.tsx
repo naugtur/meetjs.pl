@@ -35,6 +35,42 @@ export interface Partnership {
 
 export const partnerships: Partnership[] = [
   {
+    name: 'Oh My Hack 2026',
+    website: 'https://omhconf.pl/',
+    description:
+      'Jedna z największych konferencji poświęconych cyberbezpieczeństwu w Polsce — 2 grudnia 2026 na PGE Narodowym w Warszawie. meet.js jest partnerem społecznościowym wydarzenia.',
+    details: [
+      '2 grudnia 2026, PGE Narodowy, Warszawa',
+      'Tematy: ataki na polski sektor energetyczny, podatności mObywatela i EUDI Wallet, bezpieczeństwo IoT, OSINT oraz wyzwania AI',
+      'Na scenie m.in. Wojciech Dworakowski (Securing), Michał Bentkowski (Google), Kacper Szurek (szurek.tv), Grzegorz Tworek (Microsoft) i Marcin Dudek (CERT Polska)',
+      'Dodatkowe 10% zniżki na rejestracje indywidualne dla społeczności meet.js z kodem MEETJS10',
+    ],
+    goals: [
+      'Promowanie praktycznej wiedzy z obszaru cybersecurity wśród społeczności developerów JavaScript',
+      'Wzajemna widoczność meet.js na stronie i w materiałach Oh My Hack oraz promocja wydarzenia w kanałach meet.js',
+      'Udostępnienie dedykowanego kodu rabatowego MEETJS10 (-10%) dla uczestników ze społeczności',
+    ],
+    location: 'Warszawa, PGE Narodowy',
+    contact: 'https://omhconf.pl/',
+    icon: (
+      <Image
+        src="/partners/oh-my-hack-white.png"
+        alt="Oh My Hack"
+        width={112}
+        height={14}
+        className="h-5 w-auto object-contain"
+      />
+    ),
+    gradient: 'from-slate-900 via-fuchsia-700 to-teal-500',
+    specialOffer: {
+      title: '10% zniżki – kod MEETJS10',
+      description:
+        'Skorzystaj z dodatkowych 10% rabatu na rejestracje indywidualne na Oh My Hack 2026 z kodem MEETJS10!',
+      link: 'https://eventory.cc/event/oh-my-hack-2026/tickets?utm_source=meetjs&utm_medium=community_partner&utm_campaign=oh-my-hack-2026',
+      linkText: 'Kup bilet ze zniżką',
+    },
+  },
+  {
     name: 'Devoxx Poland 2027',
     website: 'https://devoxx.pl/',
     description:

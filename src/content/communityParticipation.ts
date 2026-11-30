@@ -18,6 +18,31 @@ export interface CommunityItem {
 
 export const COMMUNITY_PARTICIPATION: CommunityItem[] = [
   {
+    id: 'oh-my-hack-2026',
+    title: 'Oh My Hack 2026',
+    description:
+      'Jedna z największych konferencji cybersecurity w Polsce — 2 grudnia 2026 na PGE Narodowym w Warszawie. W programie m.in. kulisy ataków na polski sektor energetyczny, podatności mObywatela i nadchodzącego EUDI Wallet, bezpieczeństwo IoT, OSINT oraz nowe wyzwania związane z AI. Na scenie m.in. Wojciech Dworakowski (Securing), Michał Bentkowski (Google), Kacper Szurek (szurek.tv), Grzegorz Tworek (Microsoft) i Marcin Dudek (CERT Polska). Z kodem MEETJS10 otrzymasz dodatkowe 10% rabatu na rejestracje indywidualne.',
+    url: 'https://omhconf.pl/',
+    type: 'collaboration',
+    status: 'active',
+    startDate: '2026-12-02',
+    endDate: '2026-12-02',
+    organization: 'PROIDEA',
+    impact:
+      'Partnerstwo społecznościowe – widoczność meet.js na stronie i w materiałach konferencji oraz dodatkowe 10% zniżki z kodem MEETJS10 na rejestracje indywidualne.',
+    ctaText: 'Odbierz 10% zniżki z kodem MEETJS10',
+    featured: true,
+    image: '/partners/oh-my-hack.png',
+    tags: [
+      'Conference',
+      'Cybersecurity',
+      'Warszawa',
+      'AI',
+      'Discount',
+      'Community Partnership',
+    ],
+  },
+  {
     id: 'devoxx-poland-2027',
     title: 'Devoxx Poland 2027',
     description:
