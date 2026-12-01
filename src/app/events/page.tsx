@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { env } from '@/env';
 import { EventsAPIPartner } from '@/components/EventsAPIPartner';
+import { EventsWebMCPTools } from '@/components/EventsWebMCPTools';
 import { FilterEvents } from '@/components/FilterEvents';
 import { EventsSchema } from '@/types/event';
 import { EmptyEventsAlert } from '@/components/EmptyEventsAlert';
@@ -80,6 +81,11 @@ const EventsPage = async ({ searchParams }: EventsPageProps) => {
   return (
     <>
       {/*<Summit2026Banner />*/}
+      <EventsWebMCPTools
+        upcomingEvents={allUpcomingEvents}
+        pastEvents={pastEvents}
+        activeFilter={city}
+      />
       <main className="mx-auto flex min-h-screen max-w-7xl flex-col items-center gap-6 p-5 px-5 sm:px-6 lg:px-8">
         <section className="flex w-full flex-col items-center justify-center gap-6">
           <h1 className="py-4 text-4xl font-bold">

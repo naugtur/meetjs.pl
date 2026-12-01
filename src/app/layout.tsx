@@ -7,10 +7,47 @@ import type { ReactNode } from 'react';
 import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { SchemaMarkup } from '@/components/SchemaMarkup';
+import {
+  WebMCPTools,
+  type WebMCPDiscountCategory,
+  type WebMCPDiscountItem,
+} from '@/components/WebMCPTools';
+import { eventsDiscounts } from '@/content/events-discounts';
+import { softwareDiscounts } from '@/content/software-discounts';
+import { learningDiscounts } from '@/content/learning-discounts';
+import { isPromoExpired } from '@/utils/promos';
+import type { Promo } from '@/types/promo';
 import { env } from '@/env';
 import { TolgeeNextProvider } from '@/tolgee/client';
 import { getTolgee } from '@/tolgee/server';
 import { getLanguage } from '@/tolgee/language';
+
+const serializeActiveDiscounts = (
+  promos: Promo[],
+  category: WebMCPDiscountCategory,
+): WebMCPDiscountItem[] =>
+  promos
+    .filter((promo) => !isPromoExpired(promo))
+    .map((promo) => ({
+      id: promo.id,
+      name: promo.name,
+      category,
+      message: promo.message,
+      ...(promo.description ? { description: promo.description } : {}),
+      ...(promo.country ? { country: promo.country } : {}),
+      ...(promo.city ? { city: promo.city } : {}),
+      ...(promo.discountCode ? { discountCode: promo.discountCode } : {}),
+      ticketLink: promo.ticketLink,
+      ...(promo.eventLink ? { eventLink: promo.eventLink } : {}),
+      expiresAt: promo.expiresAt,
+      ...(promo.workshopDescription
+        ? { workshopDescription: promo.workshopDescription }
+        : {}),
+      ...(promo.workshopDiscountCode
+        ? { workshopDiscountCode: promo.workshopDiscountCode }
+        : {}),
+      ...(promo.workshopLink ? { workshopLink: promo.workshopLink } : {}),
+    }));
 
 const montserrat = Montserrat({
   subsets: ['latin'],
@@ -107,6 +144,11 @@ const RootLayout = async ({
 
   // serializable data that are passed to client components
   const staticData = await tolgee.loadRequired();
+  const activeDiscounts: WebMCPDiscountItem[] = [
+    ...serializeActiveDiscounts(eventsDiscounts, 'events'),
+    ...serializeActiveDiscounts(softwareDiscounts, 'software'),
+    ...serializeActiveDiscounts(learningDiscounts, 'learning'),
+  ];
 
   return (
     <html
@@ -114,12 +156,24 @@ const RootLayout = async ({
       className={`${montserrat.variable} scroll-smooth`}
       data-scroll-behavior="smooth"
     >
+      {env.WEBMCP_ORIGIN_TRIAL_TOKEN ? (
+        <head>
+          <meta
+            httpEquiv="origin-trial"
+            content={env.WEBMCP_ORIGIN_TRIAL_TOKEN}
+          />
+        </head>
+      ) : null}
       <body>
         <TolgeeNextProvider language={locale} staticData={staticData}>
           <Navigation />
           {children}
           <Footer />
         </TolgeeNextProvider>
+        <WebMCPTools
+          activeDiscounts={activeDiscounts}
+          currentLanguage={locale}
+        />
         <Analytics />
         <SpeedInsights />
         <SchemaMarkup />
