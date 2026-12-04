@@ -122,36 +122,76 @@ export const NEWS_RSS_SOURCES: NewsRssSource[] = [
   },
 ];
 
+const NAMED_ENTITIES: Record<string, string> = {
+  nbsp: ' ',
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  mdash: '—',
+  ndash: '–',
+  rsquo: '’',
+  lsquo: '‘',
+  rdquo: '”',
+  ldquo: '“',
+};
+
 export function decodeHtmlEntities(input: string): string {
-  return input
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex: string) =>
-      String.fromCodePoint(parseInt(hex, 16)),
-    )
-    .replace(/&#(\d+);/g, (_, dec: string) =>
-      String.fromCodePoint(parseInt(dec, 10)),
-    )
-    .replaceAll('&nbsp;', ' ')
-    .replaceAll('&amp;', '&')
-    .replaceAll('&lt;', '<')
-    .replaceAll('&gt;', '>')
-    .replaceAll('&quot;', '"')
-    .replaceAll('&#39;', "'")
-    .replaceAll('&apos;', "'")
-    .replaceAll('&mdash;', '—')
-    .replaceAll('&ndash;', '–')
-    .replaceAll('&rsquo;', '’')
-    .replaceAll('&lsquo;', '‘')
-    .replaceAll('&rdquo;', '”')
-    .replaceAll('&ldquo;', '“');
+  const unwrapped = input.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
+  return unwrapped.replace(
+    /&(#x[0-9a-fA-F]+|#\d+|[a-zA-Z]+);/g,
+    (match, entity: string) => {
+      if (entity.startsWith('#x') || entity.startsWith('#X')) {
+        const code = parseInt(entity.slice(2), 16);
+        return Number.isNaN(code) ? match : String.fromCodePoint(code);
+      }
+      if (entity.startsWith('#')) {
+        const code = parseInt(entity.slice(1), 10);
+        return Number.isNaN(code) ? match : String.fromCodePoint(code);
+      }
+      return NAMED_ENTITIES[entity.toLowerCase()] ?? match;
+    },
+  );
 }
 
 export function stripHtmlToText(html: string): string {
   const decoded = decodeHtmlEntities(html);
-  return decoded
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
+  const out: string[] = [];
+  let i = 0;
+  let ignoredTag: 'script' | 'style' | null = null;
+
+  while (i < decoded.length) {
+    if (decoded[i] === '<') {
+      const closeIdx = decoded.indexOf('>', i + 1);
+      if (closeIdx === -1) break;
+      const tagBody = decoded
+        .slice(i + 1, closeIdx)
+        .trim()
+        .toLowerCase();
+      const tagNameMatch = tagBody.match(/^(\/?)([a-z0-9]+)/);
+      if (tagNameMatch) {
+        const isClosing = tagNameMatch[1] === '/';
+        const tagName = tagNameMatch[2];
+        if (!isClosing && (tagName === 'script' || tagName === 'style')) {
+          ignoredTag = tagName;
+        } else if (isClosing && tagName === ignoredTag) {
+          ignoredTag = null;
+        }
+      }
+      out.push(' ');
+      i = closeIdx + 1;
+      continue;
+    }
+
+    if (!ignoredTag) {
+      out.push(decoded[i]);
+    }
+    i += 1;
+  }
+
+  return out
+    .join('')
     .replace(/\u200b/g, '')
     .replace(/\s+/g, ' ')
     .trim();

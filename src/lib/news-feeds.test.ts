@@ -9,15 +9,17 @@ import {
 import { newsIssueSchema } from '@/content/news-blitz/schema';
 
 describe('news-feeds RSS parser & live deck builder', () => {
-  it('decodes CDATA and HTML entities cleanly', () => {
+  it('decodes CDATA and HTML entities cleanly without double-unescaping', () => {
     expect(
       decodeHtmlEntities(
-        '<![CDATA[Vite 8.4 &amp; Oxlint &#8212; &quot;fast&quot;]]>',
+        '<![CDATA[Vite 8.4 &amp; Oxlint &#8212; &quot;fast&quot; &amp;lt;tag&amp;gt;]]>',
       ),
-    ).toBe('Vite 8.4 & Oxlint — "fast"');
-    expect(stripHtmlToText('<p>Hello <strong>world</strong> &nbsp;!</p>')).toBe(
-      'Hello world !',
-    );
+    ).toBe('Vite 8.4 & Oxlint — "fast" &lt;tag&gt;');
+    expect(
+      stripHtmlToText(
+        '<p>Hello <strong>world</strong><script>alert(1)</script ><style>.x{color:red}</style >!</p>',
+      ),
+    ).toBe('Hello world !');
   });
 
   it('parses RSS 2.0 XML items and strips newsletter boilerplate', () => {

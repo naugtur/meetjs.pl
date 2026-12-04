@@ -114,27 +114,76 @@ const newsIssueSchema = z.object({
     .max(3),
 });
 
+const NAMED_ENTITIES = {
+  nbsp: ' ',
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  mdash: '—',
+  ndash: '–',
+  rsquo: '’',
+  lsquo: '‘',
+  rdquo: '”',
+  ldquo: '“',
+};
+
 function decodeEntities(input) {
-  return input
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) =>
-      String.fromCodePoint(parseInt(hex, 16)),
-    )
-    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)))
-    .replaceAll('&nbsp;', ' ')
-    .replaceAll('&amp;', '&')
-    .replaceAll('&lt;', '<')
-    .replaceAll('&gt;', '>')
-    .replaceAll('&quot;', '"')
-    .replaceAll('&#39;', "'")
-    .replaceAll('&apos;', "'");
+  const unwrapped = input.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
+  return unwrapped.replace(
+    /&(#x[0-9a-fA-F]+|#\d+|[a-zA-Z]+);/g,
+    (match, entity) => {
+      if (entity.startsWith('#x') || entity.startsWith('#X')) {
+        const code = parseInt(entity.slice(2), 16);
+        return Number.isNaN(code) ? match : String.fromCodePoint(code);
+      }
+      if (entity.startsWith('#')) {
+        const code = parseInt(entity.slice(1), 10);
+        return Number.isNaN(code) ? match : String.fromCodePoint(code);
+      }
+      return NAMED_ENTITIES[entity.toLowerCase()] ?? match;
+    },
+  );
 }
 
 function stripTags(html) {
-  return decodeEntities(html)
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
+  const decoded = decodeEntities(html);
+  const out = [];
+  let i = 0;
+  let ignoredTag = null;
+
+  while (i < decoded.length) {
+    if (decoded[i] === '<') {
+      const closeIdx = decoded.indexOf('>', i + 1);
+      if (closeIdx === -1) break;
+      const tagBody = decoded
+        .slice(i + 1, closeIdx)
+        .trim()
+        .toLowerCase();
+      const tagNameMatch = tagBody.match(/^(\/?)([a-z0-9]+)/);
+      if (tagNameMatch) {
+        const isClosing = tagNameMatch[1] === '/';
+        const tagName = tagNameMatch[2];
+        if (!isClosing && (tagName === 'script' || tagName === 'style')) {
+          ignoredTag = tagName;
+        } else if (isClosing && tagName === ignoredTag) {
+          ignoredTag = null;
+        }
+      }
+      out.push(' ');
+      i = closeIdx + 1;
+      continue;
+    }
+
+    if (!ignoredTag) {
+      out.push(decoded[i]);
+    }
+    i += 1;
+  }
+
+  return out
+    .join('')
     .replace(/\u200b/g, '')
     .replace(/\s+/g, ' ')
     .trim();
