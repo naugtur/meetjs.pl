@@ -130,6 +130,11 @@ export const useTranslatedMenuLinks = (): MenuLink[] => {
           type: 'link',
         },
         {
+          name: t('navigation.dropdown.news_blitz'),
+          href: '/news',
+          type: 'link',
+        },
+        {
           name: t('navigation.dropdown.organizer_tools'),
           href: '/organizers',
           type: 'link',

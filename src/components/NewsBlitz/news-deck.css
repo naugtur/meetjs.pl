@@ -1,0 +1,104 @@
+.news-deck-root {
+  background-color: #1d1023;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.055) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+}
+
+.news-deck-stage {
+  view-transition-name: news-slide-stage;
+}
+
+@keyframes news-slide-to-left {
+  to {
+    transform: translateX(-100%);
+    opacity: 0.25;
+  }
+}
+
+@keyframes news-slide-from-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0.25;
+  }
+}
+
+@keyframes news-slide-to-right {
+  to {
+    transform: translateX(100%);
+    opacity: 0.25;
+  }
+}
+
+@keyframes news-slide-from-left {
+  from {
+    transform: translateX(-100%);
+    opacity: 0.25;
+  }
+}
+
+::view-transition-group(news-slide-stage) {
+  animation: 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html:active-view-transition-type(forward)::view-transition-old(
+    news-slide-stage
+  ) {
+  animation-name: news-slide-to-left;
+}
+
+html:active-view-transition-type(forward)::view-transition-new(
+    news-slide-stage
+  ) {
+  animation-name: news-slide-from-right;
+}
+
+html:active-view-transition-type(backward)::view-transition-old(
+    news-slide-stage
+  ) {
+  animation-name: news-slide-to-right;
+}
+
+html:active-view-transition-type(backward)::view-transition-new(
+    news-slide-stage
+  ) {
+  animation-name: news-slide-from-left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(news-slide-stage),
+  ::view-transition-old(news-slide-stage),
+  ::view-transition-new(news-slide-stage) {
+    animation: none !important;
+  }
+}
+
+.news-overview-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.news-overview-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.news-overview-dialog::backdrop {
+  background: rgba(14, 6, 18, 0.78);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.news-sound-btn {
+  transition:
+    background-color 0.12s ease,
+    transform 0.08s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .news-sound-btn:active {
+    transform: scale(0.95);
+  }
+}

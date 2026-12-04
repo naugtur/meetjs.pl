@@ -1,4 +1,6 @@
 import { Metadata } from 'next';
+import Link from 'next/link';
+import type { Route } from 'next';
 import {
   Users,
   Calendar,
@@ -9,6 +11,7 @@ import {
   Image as ImageIcon,
   CalendarDays,
   Heart,
+  Presentation,
 } from 'lucide-react';
 import { getTranslate } from '@/tolgee/server';
 
@@ -84,7 +87,25 @@ export default async function OrganizersPage() {
           </p>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="grid gap-8 md:grid-cols-3">
+          <div className="rounded-lg border bg-white p-6 shadow-sm">
+            <div className="mb-4 flex items-center gap-3">
+              <Presentation className="h-6 w-6 text-purple-600" />
+              <h3 className="text-xl font-semibold">Frontend News Blitz</h3>
+            </div>
+            <p className="mb-4 text-gray-600">
+              Ready-to-present 15-minute frontend news decks you can customize
+              for your city (PL/EN), launch over HDMI with a synced Presenter
+              Window, or export as an offline HTML file.
+            </p>
+            <Link
+              href={'/news' as Route}
+              className="inline-flex items-center gap-2 rounded-md bg-purple px-4 py-2 font-semibold text-green transition-colors hover:bg-purple/90"
+            >
+              Open News Blitz →
+            </Link>
+          </div>
+
           <div className="rounded-lg border bg-white p-6 shadow-sm">
             <div className="mb-4 flex items-center gap-3">
               <ImageIcon className="h-6 w-6 text-purple-600" />

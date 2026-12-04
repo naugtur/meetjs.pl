@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { env } from '@/env';
 import CITIES from '@/content/cities';
+import { NEWS_ISSUES } from '@/content/news-blitz';
 
 const sitemap = (): MetadataRoute.Sitemap => {
   const currentDate = new Date().toISOString().split('T')[0]; // YYYY-MM-DD format
@@ -12,6 +13,22 @@ const sitemap = (): MetadataRoute.Sitemap => {
     changeFrequency: 'monthly',
     priority: 0.8,
   }));
+
+  // Frontend News Blitz editions
+  const newsPages: MetadataRoute.Sitemap = [
+    {
+      url: `${env.SITE_URL}/news`,
+      lastModified: currentDate,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    ...NEWS_ISSUES.map((issue) => ({
+      url: `${env.SITE_URL}/news/${issue.slug}`,
+      lastModified: issue.publishedAt,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
+  ];
 
   // Main pages
   const mainPages: MetadataRoute.Sitemap = [
@@ -95,7 +112,7 @@ const sitemap = (): MetadataRoute.Sitemap => {
     },
   ];
 
-  return [...mainPages, ...cities];
+  return [...mainPages, ...newsPages, ...cities];
 };
 
 export default sitemap;
