@@ -1,0 +1,109 @@
+name: Weekly Frontend News Blitz
+
+on:
+  schedule:
+    # Every Monday at 07:00 UTC
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+    inputs:
+      edition_date:
+        description: 'Edition date / slug (YYYY-MM-DD, defaults to today)'
+        required: false
+        type: string
+      days_back:
+        description: 'How many days of RSS feeds to include'
+        required: false
+        default: '14'
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  generate-edition:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check LLM API key availability
+        id: check_key
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ] && [ -z "$OPENAI_API_KEY" ] && [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "No LLM API key configured (set GEMINI_API_KEY, OPENAI_API_KEY, or ANTHROPIC_API_KEY in repo secrets). Skipping automated edition generation."
+            echo "has_key=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_key=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.check_key.outputs.has_key == 'true'
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        if: steps.check_key.outputs.has_key == 'true'
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        if: steps.check_key.outputs.has_key == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        if: steps.check_key.outputs.has_key == 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Resolve edition date
+        if: steps.check_key.outputs.has_key == 'true'
+        id: meta
+        run: |
+          EDITION_DATE="${{ inputs.edition_date }}"
+          if [ -z "$EDITION_DATE" ]; then
+            EDITION_DATE="$(date -u +%Y-%m-%d)"
+          fi
+          echo "date=$EDITION_DATE" >> "$GITHUB_OUTPUT"
+
+      - name: Generate new Frontend News Blitz edition
+        if: steps.check_key.outputs.has_key == 'true'
+        env:
+          EDITION_DATE: ${{ steps.meta.outputs.date }}
+          DAYS_BACK: ${{ inputs.days_back || '14' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/generate-news-blitz.mjs
+
+      - name: Format, lint, typecheck, and test
+        if: steps.check_key.outputs.has_key == 'true'
+        run: |
+          pnpm prettier
+          pnpm test
+          pnpm lint
+          pnpm typegen
+
+      - name: Create Pull Request
+        if: steps.check_key.outputs.has_key == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EDITION_DATE: ${{ steps.meta.outputs.date }}
+        run: |
+          BRANCH="chore/news-blitz-${EDITION_DATE}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add src/content/news-blitz/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "content(news): add Frontend News Blitz edition (${EDITION_DATE})"
+          git push -u origin "$BRANCH" --force
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "content(news): Frontend News Blitz (${EDITION_DATE})" \
+            --body "Automated weekly Frontend News Blitz edition generated from community RSS feeds and validated against newsIssueSchema. Review the Vercel preview at /news/${EDITION_DATE} and merge when ready." || true

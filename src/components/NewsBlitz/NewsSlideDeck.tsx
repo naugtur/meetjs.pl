@@ -26,6 +26,7 @@ interface NewsSlideDeckProps {
   issue: NewsIssue;
   customization: DeckCustomization;
   isPresenter: boolean;
+  onExit?: () => void;
 }
 
 interface BuiltSlide {
@@ -226,6 +227,7 @@ export function NewsSlideDeck({
   issue,
   customization,
   isPresenter,
+  onExit,
 }: NewsSlideDeckProps) {
   const { lang } = customization;
   const isPl = lang === 'pl';
@@ -1083,12 +1085,22 @@ export function NewsSlideDeck({
         >
           {isPl ? 'Pełny ekran (F)' : 'Fullscreen (F)'}
         </button>
-        <Link
-          href={`/news/${issue.slug}` as Route}
-          className="rounded-lg border border-white/15 bg-[#140a18]/90 px-3 py-1.5 font-mono text-xs font-semibold text-[#c8bbd0] backdrop-blur hover:border-[#bcd35d] hover:text-[#bcd35d]"
-        >
-          {isPl ? 'Wyjdź' : 'Exit'}
-        </Link>
+        {onExit ? (
+          <button
+            type="button"
+            onClick={onExit}
+            className="rounded-lg border border-white/15 bg-[#140a18]/90 px-3 py-1.5 font-mono text-xs font-semibold text-[#c8bbd0] backdrop-blur hover:border-[#bcd35d] hover:text-[#bcd35d]"
+          >
+            {isPl ? 'Wyjdź' : 'Exit'}
+          </button>
+        ) : (
+          <Link
+            href={`/news/${issue.slug}` as Route}
+            className="rounded-lg border border-white/15 bg-[#140a18]/90 px-3 py-1.5 font-mono text-xs font-semibold text-[#c8bbd0] backdrop-blur hover:border-[#bcd35d] hover:text-[#bcd35d]"
+          >
+            {isPl ? 'Wyjdź' : 'Exit'}
+          </Link>
+        )}
       </div>
 
       {/* Main slide stage */}
