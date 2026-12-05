@@ -12,6 +12,7 @@ import {
   Check,
   Clock,
   Sparkles,
+  Link2,
 } from 'lucide-react';
 import { useCopyToClipboard } from '@/hooks/useCopyToClipboard';
 import {
@@ -26,6 +27,7 @@ interface PromoListItemProps {
   promo: Promo;
   variant: PromoCategory;
   nowMs: number;
+  showDescriptionPreview?: boolean;
 }
 
 type VariantStyle = {
@@ -66,9 +68,16 @@ const variantStyles: Record<PromoCategory, VariantStyle> = {
   },
 };
 
-export function PromoListItem({ promo, variant, nowMs }: PromoListItemProps) {
+export function PromoListItem({
+  promo,
+  variant,
+  nowMs,
+  showDescriptionPreview = true,
+}: PromoListItemProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const { copied, copyToClipboard } = useCopyToClipboard();
+  const { copied: linkCopied, copyToClipboard: copyLink } =
+    useCopyToClipboard();
 
   const styles = variantStyles[variant];
   const discountBadge = extractDiscountBadge(promo);
@@ -91,6 +100,13 @@ export function PromoListItem({ promo, variant, nowMs }: PromoListItemProps) {
     }
   };
 
+  const handleShareLink = () => {
+    if (typeof window !== 'undefined') {
+      const url = `${window.location.origin}${window.location.pathname}#${promo.id}`;
+      void copyLink(url);
+    }
+  };
+
   return (
     <article
       id={promo.id}
@@ -98,9 +114,9 @@ export function PromoListItem({ promo, variant, nowMs }: PromoListItemProps) {
         isExpanded ? 'ring-1 ring-gray-300' : ''
       }`}
     >
-      <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+      <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-start sm:justify-between sm:p-5">
         {/* Left: Logo + Info */}
-        <div className="flex min-w-0 flex-1 items-start gap-3.5 sm:items-center">
+        <div className="flex min-w-0 flex-1 items-start gap-3.5">
           {promo.image ? (
             <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-white p-1">
               <Image
@@ -134,10 +150,19 @@ export function PromoListItem({ promo, variant, nowMs }: PromoListItemProps) {
               )}
             </div>
 
-            <p className="mt-0.5 text-sm text-gray-600">{promo.message}</p>
+            <p className="mt-0.5 text-sm font-medium text-gray-700">
+              {promo.message}
+            </p>
+
+            {/* Visible SEO-friendly description preview when collapsed */}
+            {showDescriptionPreview && promo.description && !isExpanded && (
+              <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-gray-500">
+                {promo.description}
+              </p>
+            )}
 
             {/* Metadata row */}
-            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500">
+            <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500">
               {expiry.isExpiringSoon ? (
                 <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 font-medium text-amber-800 ring-1 ring-inset ring-amber-200">
                   <Clock className="h-3 w-3" aria-hidden="true" />
@@ -168,6 +193,28 @@ export function PromoListItem({ promo, variant, nowMs }: PromoListItemProps) {
                   <span>{promo.city}</span>
                 </span>
               )}
+
+              <button
+                type="button"
+                onClick={handleShareLink}
+                aria-label={`Copy direct link to ${promo.name} discount`}
+                className="inline-flex items-center gap-1 text-gray-400 transition-colors hover:text-gray-700"
+              >
+                {linkCopied ? (
+                  <>
+                    <Check
+                      className="h-3.5 w-3.5 text-emerald-600"
+                      aria-hidden="true"
+                    />
+                    <span className="text-emerald-700">Link copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Share</span>
+                  </>
+                )}
+              </button>
             </div>
           </div>
         </div>
@@ -235,7 +282,7 @@ export function PromoListItem({ promo, variant, nowMs }: PromoListItemProps) {
         </div>
       </div>
 
-      {/* Expandable details */}
+      {/* Expandable full details */}
       {hasDetails && (
         <>
           <div
@@ -283,7 +330,7 @@ export function PromoListItem({ promo, variant, nowMs }: PromoListItemProps) {
             className="flex w-full items-center justify-center gap-1.5 border-t border-gray-100 py-2 text-xs font-medium text-gray-500 transition-colors hover:bg-gray-50 hover:text-gray-700"
           >
             <span>
-              {isExpanded ? 'Hide details' : 'Details & how to redeem'}
+              {isExpanded ? 'Hide details' : 'Full details & how to redeem'}
             </span>
             <ChevronDown
               className={`h-4 w-4 transition-transform duration-200 ${

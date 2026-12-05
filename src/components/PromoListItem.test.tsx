@@ -84,7 +84,7 @@ describe('PromoListItem', () => {
     );
 
     const toggleBtn = screen.getByRole('button', {
-      name: /Details & how to redeem/i,
+      name: /Full details & how to redeem/i,
     });
     expect(toggleBtn).toHaveAttribute('aria-expanded', 'false');
 
@@ -103,7 +103,7 @@ describe('PromoListItem', () => {
     );
 
     expect(
-      screen.queryByRole('button', { name: /Details & how to redeem/i }),
+      screen.queryByRole('button', { name: /Full details & how to redeem/i }),
     ).not.toBeInTheDocument();
   });
 });

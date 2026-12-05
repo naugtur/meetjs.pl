@@ -1,14 +1,16 @@
 import { eventsDiscounts } from '@/content/events-discounts';
 import { softwareDiscounts } from '@/content/software-discounts';
 import { learningDiscounts } from '@/content/learning-discounts';
-import { Ticket, Monitor, BookOpen, BadgeCheck } from 'lucide-react';
-import { PromoListSection } from '@/components/PromoListSection';
+import { BadgeCheck, Mail } from 'lucide-react';
+import { DiscountsDirectory } from '@/components/DiscountsDirectory';
+import { ExpiredPromosSection } from '@/components/ExpiredPromosSection';
 import { getTranslate } from '@/tolgee/server';
 import { env } from '@/env';
 import {
   buildDiscountsJsonLd,
   formatMonthYear,
   getActivePromos,
+  getRecentlyExpiredPromos,
   type PromoCategory,
 } from '@/utils/promoUtils';
 
@@ -20,6 +22,12 @@ export default async function DiscountsPage() {
   const activeEventsDiscounts = getActivePromos(eventsDiscounts, now);
   const activeSoftwareDiscounts = getActivePromos(softwareDiscounts, now);
   const activeLearningDiscounts = getActivePromos(learningDiscounts, now);
+
+  const recentlyExpired = getRecentlyExpiredPromos(
+    [...eventsDiscounts, ...softwareDiscounts, ...learningDiscounts],
+    now,
+    12,
+  );
 
   const totalActive =
     activeEventsDiscounts.length +
@@ -68,62 +76,45 @@ export default async function DiscountsPage() {
         </p>
       </div>
 
-      <section id="events" className="mb-10 scroll-mt-24">
-        <div className="mb-5 flex items-center gap-3">
-          <Ticket className="h-6 w-6 text-purple-600" aria-hidden="true" />
-          <h2 className="text-2xl font-bold text-gray-900">
-            {t('discounts.sections.events')}
-          </h2>
-          <span className="rounded-full bg-purple-100 px-2.5 py-0.5 text-sm font-semibold text-purple-700">
-            {activeEventsDiscounts.length}
-          </span>
-        </div>
-        <PromoListSection
-          promos={activeEventsDiscounts}
-          variant="event"
-          nowMs={nowMs}
-          emptyTitle={t('discounts.empty.events.title')}
-          emptyDescription={t('discounts.empty.events.description')}
-        />
-      </section>
+      <DiscountsDirectory
+        events={activeEventsDiscounts}
+        software={activeSoftwareDiscounts}
+        learning={activeLearningDiscounts}
+        nowMs={nowMs}
+        labels={{
+          eventsTitle: t('discounts.sections.events'),
+          softwareTitle: t('discounts.sections.software'),
+          learningTitle: t('discounts.sections.learning'),
+          emptyEventsTitle: t('discounts.empty.events.title'),
+          emptyEventsDescription: t('discounts.empty.events.description'),
+          emptySoftwareTitle: t('discounts.empty.software.title'),
+          emptySoftwareDescription: t('discounts.empty.software.description'),
+          emptyLearningTitle: t('discounts.empty.learning.title'),
+          emptyLearningDescription: t('discounts.empty.learning.description'),
+        }}
+      />
 
-      <section id="software" className="mb-10 scroll-mt-24">
-        <div className="mb-5 flex items-center gap-3">
-          <Monitor className="h-6 w-6 text-indigo-600" aria-hidden="true" />
-          <h2 className="text-2xl font-bold text-gray-900">
-            {t('discounts.sections.software')}
-          </h2>
-          <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-sm font-semibold text-indigo-700">
-            {activeSoftwareDiscounts.length}
-          </span>
-        </div>
-        <PromoListSection
-          promos={activeSoftwareDiscounts}
-          variant="software"
-          nowMs={nowMs}
-          emptyTitle={t('discounts.empty.software.title')}
-          emptyDescription={t('discounts.empty.software.description')}
-        />
-      </section>
+      <ExpiredPromosSection promos={recentlyExpired} />
 
-      <section id="learning" className="mb-10 scroll-mt-24">
-        <div className="mb-5 flex items-center gap-3">
-          <BookOpen className="h-6 w-6 text-green-600" aria-hidden="true" />
-          <h2 className="text-2xl font-bold text-gray-900">
-            {t('discounts.sections.learning')}
+      {/* Partner inbound CTA */}
+      <aside className="mt-10 rounded-xl border border-purple-200/80 bg-gradient-to-r from-purple-50 via-white to-teal-50 p-6 text-center sm:flex sm:items-center sm:justify-between sm:text-left">
+        <div>
+          <h2 className="text-base font-bold text-gray-900">
+            Have a discount for the meet.js community?
           </h2>
-          <span className="rounded-full bg-green-100 px-2.5 py-0.5 text-sm font-semibold text-green-700">
-            {activeLearningDiscounts.length}
-          </span>
+          <p className="mt-1 text-sm text-gray-600">
+            Share conference tickets, developer tools, or course codes with
+            thousands of JavaScript developers in Poland.
+          </p>
         </div>
-        <PromoListSection
-          promos={activeLearningDiscounts}
-          variant="learning"
-          nowMs={nowMs}
-          emptyTitle={t('discounts.empty.learning.title')}
-          emptyDescription={t('discounts.empty.learning.description')}
-        />
-      </section>
+        <a
+          href="mailto:contact@meetjs.pl?subject=Partner%20discount%20for%20meet.js"
+          className="mt-4 inline-flex flex-shrink-0 items-center justify-center gap-2 rounded-lg bg-[#2b1932] px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 sm:ml-6 sm:mt-0"
+        >
+          <Mail className="h-4 w-4" aria-hidden="true" />
+          <span>Submit a partner deal</span>
+        </a>
+      </aside>
     </div>
   );
 }
