@@ -173,7 +173,7 @@ export function PromoListItem({ promo, variant, nowMs }: PromoListItemProps) {
         </div>
 
         {/* Right: Code-first action zone */}
-        <div className="flex flex-col gap-2 sm:w-48 sm:flex-shrink-0">
+        <div className="flex flex-col gap-2 sm:w-56 sm:flex-shrink-0">
           {promo.discountCode ? (
             <button
               type="button"
