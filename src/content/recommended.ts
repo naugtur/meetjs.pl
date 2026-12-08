@@ -46,6 +46,22 @@ export const recommendedResources: RecommendedResource[] = [
     },
   },
   {
+    id: 'greatfrontend-interviews',
+    name: 'GreatFrontEnd Interviews',
+    tagline: 'Front-end interview prep platform by ex-FAANG engineers',
+    description:
+      'Practice for every round of a front-end interview with 500+ coding, UI, system design, and quiz questions, official solutions, study plans, and an in-browser workspace for Vanilla JS, React, Vue, Angular, and Svelte. Supports automatic 50% Purchasing Power Parity (PPP) regional pricing in Poland (billed in PLN).',
+    category: 'course',
+    url: 'https://www.greatfrontend.com/interviews/pricing?utm_source=meetjs&utm_medium=community_partner&utm_campaign=greatfrontend',
+    cta: '💻 Explore GreatFrontEnd',
+    gradient: 'bg-gradient-to-r from-purple-600 via-pink-500 to-red-500',
+    icon: '💻',
+    image: '/partners/greatfrontend-logo.svg',
+    pppSupport: {
+      badge: '🇵🇱 50% PPP in Poland',
+    },
+  },
+  {
     id: 'aiforui',
     name: 'AI for UI',
     tagline: 'Building great interfaces with AI by Emil Kowalski',
