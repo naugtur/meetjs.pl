@@ -2,6 +2,11 @@ import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { SpeakersDirectory } from '@/components/SpeakersDirectory';
 import type { SpeakerType } from '@/types/speaker';
+import type {
+  ModelContext,
+  WebMCPToolDescriptor,
+  WebMCPToolResult,
+} from '@/types/webmcp';
 
 vi.mock('@tolgee/react', () => ({
   useTranslate: () => ({
@@ -117,5 +122,48 @@ describe('SpeakersDirectory', () => {
 
     expect(screen.queryAllByRole('heading', { level: 2 })).toHaveLength(0);
     expect(screen.getByText(/speakers_page\.no_matches/i)).toBeInTheDocument();
+  });
+
+  it('exposes declarative WebMCP form attributes and registers imperative get_speakers tool', async () => {
+    const registeredTools = new Map<string, WebMCPToolDescriptor>();
+    Object.defineProperty(document, 'modelContext', {
+      value: {
+        registerTool: (descriptor) => {
+          registeredTools.set(
+            descriptor.name,
+            descriptor as WebMCPToolDescriptor,
+          );
+        },
+      } satisfies ModelContext,
+      configurable: true,
+    });
+
+    try {
+      const { container } = render(<SpeakersDirectory speakers={speakers} />);
+
+      const form = container.querySelector('form[toolname="search_speakers"]');
+      expect(form).not.toBeNull();
+      expect(form).toHaveAttribute('tooldescription');
+      expect(form).toHaveAttribute('toolautosubmit');
+
+      const searchInput = screen.getByLabelText('speakers_page.search_label');
+      expect(searchInput).toHaveAttribute('toolparamdescription');
+
+      const getSpeakersTool = registeredTools.get('get_speakers');
+      expect(getSpeakersTool).toBeDefined();
+
+      const result = (await getSpeakersTool!.execute({
+        query: 'lukasik',
+        sort: 'name_asc',
+      })) as WebMCPToolResult;
+      const parsed = JSON.parse(result.content[0].text);
+      expect(parsed.totalMatches).toBe(1);
+      expect(parsed.speakers[0].name).toBe('Anna Łukasik');
+    } finally {
+      Object.defineProperty(document, 'modelContext', {
+        value: undefined,
+        configurable: true,
+      });
+    }
   });
 });

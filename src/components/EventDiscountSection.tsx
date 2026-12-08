@@ -8,6 +8,8 @@ import { PromoFilters } from '@/components/PromoFilters';
 import { Calendar, MapPin, ExternalLink } from 'lucide-react';
 import WorkshopInfo from './WorkshopInfo';
 import DiscountCodeSection from './DiscountCodeSection';
+import { useWebMCPTool } from '@/hooks/useWebMCPTool';
+import { createTextToolResult } from '@/lib/webmcp';
 
 interface EventDiscountSectionProps {
   promos: Promo[];
@@ -189,6 +191,70 @@ export function EventDiscountSection({ promos }: EventDiscountSectionProps) {
       (promo) => promo.country && selectedCountries.includes(promo.country),
     );
   }, [visiblePromos, selectedCountries]);
+
+  useWebMCPTool<{ countries?: string[] }>({
+    name: 'filter_event_discounts',
+    title: 'Filter Event Discounts by Country',
+    description:
+      'Filter the visible conference and event discounts on /discounts by country names, or pass an empty array to clear filters. Returns the matching active discounts.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        countries: {
+          type: 'array',
+          description:
+            'List of country names to filter by (e.g., ["Poland", "Germany"]). Pass an empty array to show all countries.',
+          items: {
+            type: 'string',
+            ...(availableCountries.length > 0
+              ? { enum: availableCountries }
+              : {}),
+          },
+        },
+      },
+      additionalProperties: false,
+    },
+    annotations: {
+      readOnlyHint: false,
+      idempotentHint: true,
+    },
+    enabled: visiblePromos.length > 0,
+    execute: ({ countries = [] }) => {
+      const requested = Array.isArray(countries)
+        ? countries.map((country) => country.trim().toLowerCase())
+        : [];
+
+      const matchedCountries = availableCountries.filter((country) =>
+        requested.includes(country.toLowerCase()),
+      );
+
+      setSelectedCountries(matchedCountries);
+
+      const resultPromos =
+        matchedCountries.length === 0
+          ? visiblePromos
+          : visiblePromos.filter(
+              (promo) =>
+                promo.country && matchedCountries.includes(promo.country),
+            );
+
+      return createTextToolResult({
+        selectedCountries: matchedCountries,
+        availableCountries,
+        count: resultPromos.length,
+        discounts: resultPromos.map((promo) => ({
+          id: promo.id,
+          name: promo.name,
+          message: promo.message,
+          city: promo.city ?? null,
+          country: promo.country ?? null,
+          discountCode: promo.discountCode ?? null,
+          ticketLink: promo.ticketLink,
+          expiresAt: promo.expiresAt,
+        })),
+      });
+    },
+  });
 
   if (visiblePromos.length === 0) {
     return <EmptyDiscountState type="events" />;
