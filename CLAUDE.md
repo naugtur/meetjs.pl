@@ -125,6 +125,8 @@ public/                         # Static assets: city/<slug>/ (covers, organizer
                                 #   brand/wallpapers/, media/screenshots/, og-image.png, llms.txt, favicon.ico
 nuxt.config.ts                  # Modules, runtime config, redirects, image/font config
 scripts/                        # generate-media-screenshots.cjs (Puppeteer), parity/ (migration tooling)
+deploy/                         # Server side of deployments to cyber_Folks (see deploy/README.md)
+.github/workflows/              # ci.yml (checks and build), deploy.yml (deployment of `main`)
 docs/                           # Screenshots + social-media promo campaigns
 ```
 
@@ -209,6 +211,13 @@ Expired promos (past `expiresAt`) are filtered out at render time — `getActive
 - `<AppImage>` (`app/components/AppImage.vue`) replaces `next/image` with the same props and markup (srcset widths, `fill`, `priority`, lazy loading, SVGs unoptimized); URLs come from `@nuxt/image` — IPX locally, the Vercel image optimizer on Vercel (31-day cache).
 - Remote images must be listed in `image.domains` in `nuxt.config.ts`.
 - IPX rotates photos by their EXIF orientation (`image.ipx.sharpOptions.autoOrient`), like the Vercel optimizer.
+
+### CI & Deployment
+
+- `.github/workflows/ci.yml` runs lint, typecheck, tests and the build on every pull request, without secrets (keep `pull_request`, never `pull_request_target`)
+- `.github/workflows/deploy.yml` (push to `main`) calls `ci.yml`, then installs the build on cyber_Folks over SSH. The `deploy` job runs only when the repository variable `DEPLOY_ENABLED` is `true`; its secrets live in the `production` environment. It must not check out or run repository code
+- `deploy/deploy.sh` runs on the server and is copied there by hand. Setup and troubleshooting: `deploy/README.md`
+- Actions are pinned to full commit SHAs
 
 ### Pre-commit Hooks
 
@@ -340,7 +349,7 @@ Files in `public/` are served from the site root (e.g. `/llms.txt`, `/og-image.p
 
 ### Node Version
 
-- Node 24 (`engines.node: 24.x`, `.nvmrc`: 24.14.0)
+- Node 24 (`engines.node: 24.x`, `.nvmrc`: 24.22.3, the version cyber_Folks runs)
 - pnpm 12 (`packageManager: pnpm@12.4.1`)
 
 ### Adding New Discounts/Promotions
