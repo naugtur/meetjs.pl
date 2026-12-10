@@ -92,8 +92,9 @@ export default defineNuxtConfig({
 
   vue: {
     compilerOptions: {
-      // Experimental HTML element used by NearestCity.vue
-      isCustomElement: (tag) => tag === 'geolocation',
+      // HTML elements Vue does not know: the experimental <geolocation>
+      // (NearestCity.vue) and <search> (SpeakersDirectory.vue)
+      isCustomElement: (tag) => ['geolocation', 'search'].includes(tag),
     },
   },
 

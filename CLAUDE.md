@@ -79,7 +79,7 @@ pnpm screenshots:generate  # Puppeteer: capture thumbnails of src/content/mediaI
 - **TypeScript 5.9** with strict configuration (Nuxt 4 defaults incl. `noUncheckedIndexedAccess`)
 - **Tailwind CSS 3.4** (via Nuxt's PostCSS config) + `tailwindcss-animate`; shadcn-style UI components in `app/components/ui/` (Reka UI dropdown menu, Embla carousel)
 - **Tolgee 7** (`@tolgee/vue`) for i18n (English & Polish)
-- **Zod 3** for runtime validation of env and external API responses (passport types are Zod schemas too, used for typing only)
+- **Zod 4** for runtime validation of env and external API responses (passport types are Zod schemas too, used for typing only)
 - **Vitest 5** + `@nuxt/test-utils` + Testing Library (Vue) + happy-dom + `fast-check` (property-based tests)
 - **@nuxt/image** (`<AppImage>`), **@nuxt/fonts** (Montserrat), **unplugin-icons** (Font Awesome), `lucide-vue-next`
 - **@vercel/og** (satori) for OG images
@@ -162,6 +162,7 @@ All content is plain, typed TypeScript data in `src/content/` — no CMS and no 
 | File                                                                    | Used by                                                                                                        |
 | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | `events-discounts.ts`, `software-discounts.ts`, `learning-discounts.ts` | `/discounts`, homepage promo ticker, `/discounts` OG image                                                     |
+| `recommended.ts`                                                        | `/discounts` "Recommended & PPP" section (no discount code needed)                                             |
 | `additionalEvents.ts`                                                   | Events not on Crossweb, merged into event lists                                                                |
 | `communityParticipation.ts`                                             | Homepage community section, `/community`                                                                       |
 | `cities.ts`                                                             | `CITIES` (map, nav, footer, events filter, stats, sitemap, nearest city), `UNMAPPED_CITY_PAGES` (nearest city) |
@@ -218,20 +219,20 @@ Expired promos (past `expiresAt`) are filtered out at render time — `getActive
 
 ### Pages
 
-40 page routes. Copy: `i18n` = Tolgee keys, `EN` = hardcoded English.
+41 page routes. Copy: `i18n` = Tolgee keys, `EN` = hardcoded English.
 
 | Route                               | Source (`app/pages/…`)                 | Copy | Data / notes                                                                                                                                        |
 | ----------------------------------- | -------------------------------------- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/`                                 | `index.vue`                            | i18n | Promo ticker (all promos), Crossweb events (carousel + map), nearest-city geolocation, Discord widget, community items, Crossweb speakers, partners |
 | `/about`                            | `about.vue`                            | i18n |                                                                                                                                                     |
 | `/events`                           | `events.vue`                           | i18n | Crossweb upcoming + past events + `ADDITIONAL_EVENTS`; `?city=<name>` filters on the server (also `summit` = conferences, `On-line`)                |
-| `/speakers`                         | `speakers.vue`                         | i18n | Crossweb speakers API                                                                                                                               |
+| `/speakers`                         | `speakers.vue`                         | i18n | Crossweb speakers API; `SpeakersDirectory` (client-side search and sorting)                                                                         |
 | `/organizers`                       | `organizers.vue`                       | i18n | Organizer hub (links, tools, assets)                                                                                                                |
 | `/how-to-become-an-organizer`       | `how-to-become-an-organizer/index.vue` | i18n |                                                                                                                                                     |
 | `/how-to-become-an-organizer/tools` | `how-to-become-an-organizer/tools.vue` | i18n | Link to the external assets generator                                                                                                               |
 | `/brand`                            | `brand.vue`                            | i18n | Files from `public/assets/brand/` and `public/brand/wallpapers/`                                                                                    |
 | `/30-years-of-javascript`           | `30-years-of-javascript.vue`           | EN   | Own JSON-LD, scroll animations, sections hydrated when visible                                                                                      |
-| `/discounts`                        | `discounts.vue`                        | i18n | `*-discounts.ts`; anchors `#events`, `#software`, `#learning`; own OG image                                                                         |
+| `/discounts`                        | `discounts.vue`                        | i18n | `*-discounts.ts`, `recommended.ts`; anchors `#events`, `#software`, `#learning`, `#recommended`; own OG image                                       |
 | `/community`                        | `community.vue`                        | i18n | All `communityParticipation.ts` items (archive)                                                                                                     |
 | `/community-partnerships`           | `community-partnerships.vue`           | i18n | `content/partnerships.ts`                                                                                                                           |
 | `/media`                            | `media.vue`                            | i18n | `content/mediaItems.ts`                                                                                                                             |
@@ -240,6 +241,7 @@ Expired promos (past `expiresAt`) are filtered out at render time — `getActive
 | `/passport`                         | `passport/index.vue`                   | i18n | Hall of fame from `content/passport/*`                                                                                                              |
 | `/passport/[slug]`                  | `passport/[slug].vue`                  | i18n | Participant progress; unknown slug → 404 (`definePageMeta({ validate })`)                                                                           |
 | `/jsnation-award`                   | `jsnation-award.vue`                   | EN   | YouTube embed                                                                                                                                       |
+| `/js-hero-2026`                     | `js-hero-2026.vue`                     | i18n | Adrian Romański, JS Awards 2026 winner; linked from the hero badge (`JSHeroAwardBadge`); YouTube embed                                              |
 | `/futureconf`                       | `futureconf.vue`                       | EN   | FutureConf 2025 partnership                                                                                                                         |
 | `/wdi`                              | `wdi.vue`                              | EN   | Warsaw IT Days 2026                                                                                                                                 |
 | `/14-birthday`                      | `14-birthday.vue`                      | EN   | Confetti (`ConfettiCanvas.client.vue`, port of react-confetti in `app/utils/confetti.ts`)                                                           |
@@ -290,12 +292,12 @@ Files in `public/` are served from the site root (e.g. `/llms.txt`, `/og-image.p
 
 - Request: `GET {SPEAKERS_API_URL}` with `Authorization: Basic {SPEAKERS_API_TOKEN}` (both env vars optional); cached 1 h (SWR)
 - Validation: `SpeakersSchema` (`src/types/speaker.ts`). Fallback on missing/placeholder config, HTTP error or invalid payload: dev → `src/utils/speakersMock.ts`; prod → `[]` (sections hide)
-- Consumers (via `/api/speakers`): `/speakers`, homepage `SpeakerFaces` (up to 60 avatars); images come from `crossweb.pl` through `<AppImage>`
+- Consumers (via `/api/speakers`): `/speakers` (`SpeakersDirectory`), homepage `SpeakerFaces` (up to 60 avatars); images come from `crossweb.pl` through `<AppImage>`
 
 **Discord guild widget** (`server/utils/discord.ts`)
 
-- Request: `GET https://discord.com/api/guilds/{DISCORD_SERVER_ID}/widget.json` (public, the server widget must be enabled); cached 1 h (SWR)
-- No runtime validation (TS interface only). Fallback: `null` → placeholder text
+- Request: `GET https://discord.com/api/guilds/{DISCORD_SERVER_ID}/widget.json` (public, the server widget must be enabled); 5 s timeout, cached 1 h (SWR)
+- Validation: `DiscordWidgetSchema`. Fallback: `null` → widget with the default server name and invite link
 - Consumer (via `/api/discord`): homepage `JoinUs` → `DiscordCommunity` → `DiscordWidget` (server name, online count from `presence_count`, invite link)
 
 ### Tolgee (i18n service)
@@ -307,9 +309,9 @@ Files in `public/` are served from the site root (e.g. `/llms.txt`, `/og-image.p
 ### Client-side Services and Embeds
 
 - **Vercel Analytics** (`@vercel/analytics/nuxt`; custom event `click_discord_invite` via `trackClientEvent` in `app/utils/analytics.ts`) and **Vercel Speed Insights** (`@vercel/speed-insights/nuxt`) — the site is hosted on Vercel (no `vercel.json` in the repo).
-- **YouTube** iframes (`youtube.com/embed/…`): `/videos`, `/jsnation-award`.
+- **YouTube** iframes (`youtube.com/embed/…`): `/videos`, `/jsnation-award`, `/js-hero-2026`.
 - **LinkedIn** post iframe: `/warszawa`.
-- **Browser Geolocation** (`<geolocation>` element with `navigator.geolocation` fallback) in `NearestCity.vue`; the nearest city is computed locally from `CITIES[].geo` + `UNMAPPED_CITY_PAGES` (no geocoding API). `geolocation` is registered as a custom element in `nuxt.config.ts`.
+- **Browser Geolocation** (`<geolocation>` element with `navigator.geolocation` fallback) in `NearestCity.vue`; the nearest city is computed locally from `CITIES[].geo` + `UNMAPPED_CITY_PAGES` (no geocoding API). `geolocation` (like `search`) is registered as a custom element in `nuxt.config.ts`.
 - **Remote images** via `<AppImage>` must match `image.domains` in `nuxt.config.ts` (Crossweb, GitHub avatars, LinkedIn media, partner/conference sites).
 - **Google Fonts**: Montserrat via `@nuxt/fonts` (downloaded at build time and self-hosted).
 - **JSON-LD** structured data: Organization schema in `useRootHead()` and an ItemList on `/30-years-of-javascript`.
@@ -353,6 +355,8 @@ Rule of thumb: a scheduled live event (even an online workshop) goes to events; 
 
 Required fields (`Promo` in `src/types/promo.ts`): `id`, `name`, `message`, `cta`, `ticketLink`, `expiresAt` (ISO 8601), `gradient` (Tailwind classes)
 Optional: `description`, `eventLink`, `country`, `city`, `icon`, `emojiLeft`, `emojiRight`, `image`, `textColor`, `discountCode`, `workshopLink`, `workshopDescription`, `workshopDiscountCode`
+
+**UTM parameters are required**: every `ticketLink` and `eventLink` (and `workshopLink`) must carry `utm_source=meetjs&utm_medium=community_partner&utm_campaign=<promo id>`. Keep partner-provided params (`?ref=…`, `discount_code=…`) and append the UTMs after them; if the partner supplied their own UTMs, keep theirs. `src/content/discounts-utm.test.ts` fails for active promos without `utm_source`.
 
 In the homepage ticker (`getActivePromos`), promos with `eventLink`, `country` or `city` count as events and are listed first.
 

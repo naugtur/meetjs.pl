@@ -1,20 +1,15 @@
 <script setup lang="ts">
 const DISCORD_INVITE_LINK = 'https://discord.gg/8r9XKTeNW8';
+const FALLBACK_SERVER_NAME = 'meet.js Poland';
 
-const { data, error } = await useDiscordServer();
+// null when the widget API is unavailable: the invite is still rendered
+const { data } = await useDiscordServer();
 </script>
 
 <template>
-  <p v-if="error" class="text-red-500">
-    Error loading Discord data: {{ error.message }}
-  </p>
-  <p v-else-if="!data" class="text-gray-500 dark:text-gray-400">
-    Loading community information...
-  </p>
   <DiscordWidget
-    v-else
-    :name="data.name || 'MeetJS Community'"
-    :members-count="data.member_count || 0"
-    :invite-url="data.invite_url || DISCORD_INVITE_LINK"
+    :name="data?.name || FALLBACK_SERVER_NAME"
+    :members-count="data?.member_count || 0"
+    :invite-url="data?.invite_url || DISCORD_INVITE_LINK"
   />
 </template>

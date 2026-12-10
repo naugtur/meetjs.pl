@@ -12,6 +12,7 @@ const MAIN_PAGES: [path: string, ChangeFrequency, priority: number][] = [
   ['/how-to-become-an-organizer', 'monthly', 0.6],
   ['/brand', 'monthly', 0.5],
   ['/jsnation-award', 'monthly', 0.6],
+  ['/js-hero-2026', 'monthly', 0.7],
   ['/community-partnerships', 'monthly', 0.7],
   ['/media', 'monthly', 0.7],
   ['/organizers', 'monthly', 0.7],

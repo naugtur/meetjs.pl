@@ -31,8 +31,8 @@ function parseEventDate(dateStr: string): Date {
   return new Date(year!, month! - 1, day);
 }
 
-const participant = computed(
-  () => PARTICIPANTS.find((item) => item.slug === route.params.slug)!,
+const participant = computed(() =>
+  PARTICIPANTS.find((item) => item.slug === route.params.slug)!,
 );
 
 const progress = computed(() =>

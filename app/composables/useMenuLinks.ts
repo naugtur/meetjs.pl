@@ -87,6 +87,11 @@ export const useMenuLinks = () => {
           href: '/discounts#learning',
           type: 'link',
         },
+        {
+          name: t.value('navigation.dropdown.recommended_resources'),
+          href: '/discounts#recommended',
+          type: 'link',
+        },
       ],
     },
     {

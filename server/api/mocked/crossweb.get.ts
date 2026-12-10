@@ -1,4 +1,5 @@
 import type { EventsType } from '~~/src/types/event';
+import { isDevelopment } from '~~/src/utils/isDevelopment';
 
 /**
  * GET /api/mocked/crossweb[?old=1] — mock of the Crossweb events API for
@@ -6,7 +7,7 @@ import type { EventsType } from '~~/src/types/event';
  * relative to now. Not available in production builds.
  */
 export default defineEventHandler((event) => {
-  if (!import.meta.dev) {
+  if (!isDevelopment()) {
     throw createError({ statusCode: 404, statusMessage: 'Not Found' });
   }
   return getQuery(event).old === '1' ? pastEventsJson() : upcomingEventsJson();

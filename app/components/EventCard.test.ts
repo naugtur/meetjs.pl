@@ -152,4 +152,23 @@ describe('EventCard', () => {
     expect(screen.getByText('Conference')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /register/i })).toBeInTheDocument();
   });
+
+  it('handles an upcoming HH:MM-HH:MM time range', async () => {
+    await renderEvent(eventAt(mockNow, { time: '14:00-17:30' }));
+
+    expect(
+      screen.getByText(/^🎯 Today! Starts in about 2 hours$/),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /rsvp/i })).toBeInTheDocument();
+  });
+
+  it('ends an event at the end of its time range', async () => {
+    // Ended 30 minutes before mockNow, despite being < 3h after the start
+    await renderEvent(eventAt(mockNow, { time: '10:00-11:30' }));
+
+    expect(screen.getByText('Event ended')).toBeInTheDocument();
+    expect(
+      screen.queryByRole('link', { name: /rsvp/i }),
+    ).not.toBeInTheDocument();
+  });
 });

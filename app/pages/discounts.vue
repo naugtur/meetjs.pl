@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { useTranslate } from '@tolgee/vue';
-import { BookOpen, Gift, Monitor, Ticket } from 'lucide-vue-next';
+import { BookOpen, Gift, Globe, Heart, Monitor, Ticket } from 'lucide-vue-next';
 import { eventsDiscounts } from '~~/src/content/events-discounts';
 import { learningDiscounts } from '~~/src/content/learning-discounts';
+import { recommendedResources } from '~~/src/content/recommended';
 import { softwareDiscounts } from '~~/src/content/software-discounts';
 import type { Promo } from '~~/src/types/promo';
 
@@ -171,6 +172,46 @@ const activeLearningDiscounts = filterActivePromos(learningDiscounts);
         />
       </div>
       <EmptyDiscountState v-else type="learning" />
+    </div>
+
+    <div id="recommended" class="mb-8 mt-14 border-t pt-12">
+      <div class="mb-4 flex items-center gap-3">
+        <Heart class="h-6 w-6 text-pink-600" />
+        <h2 class="text-2xl font-bold">
+          {{ t('discounts.sections.recommended') }}
+        </h2>
+      </div>
+      <p class="mb-6 text-muted-foreground">
+        {{ t('discounts.recommended.subtitle') }}
+      </p>
+
+      <div
+        class="mb-8 rounded-xl border border-l-4 border-border border-l-green bg-card p-5 shadow-sm"
+      >
+        <div class="flex items-start gap-4">
+          <span
+            class="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-purple text-green"
+          >
+            <Globe class="h-5 w-5" />
+          </span>
+          <div>
+            <h3 class="mb-1 font-semibold text-card-foreground">
+              {{ t('discounts.ppp_banner.title') }}
+            </h3>
+            <p class="text-sm leading-relaxed text-muted-foreground">
+              {{ t('discounts.ppp_banner.description') }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
+        <RecommendedCard
+          v-for="resource in recommendedResources"
+          :key="resource.id"
+          :resource="resource"
+        />
+      </div>
     </div>
   </div>
 </template>

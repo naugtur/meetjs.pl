@@ -31,6 +31,9 @@ export default defineConfig({
         test: {
           name: 'nuxt',
           environment: 'nuxt',
+          // Vitest's on-disk module cache (on by default since 5.0.5) breaks
+          // the virtual app entry of @nuxt/test-utils from the second run on
+          fsModuleCache: false,
           include: ['app/**/*.test.ts'],
           exclude,
           setupFiles: ['./src/setupTests.ts'], // jest-dom matchers

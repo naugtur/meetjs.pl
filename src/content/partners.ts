@@ -116,4 +116,29 @@ export const PARTNERS = [
     src: '/partners/cnd-poland.svg',
     alt: 'Cloud Native Days Poland',
   },
+  {
+    href: 'https://devoxx.pl/',
+    src: '/partners/devoxx-poland-white.svg',
+    alt: 'Devoxx Poland',
+  },
+  {
+    href: 'https://smashingconf.com/',
+    src: '/partners/smashingconf.svg',
+    alt: 'SmashingConf',
+  },
+  {
+    href: 'https://www.jetbrains.com/community/user-groups/',
+    src: '/partners/jetbrains-white.svg',
+    alt: 'JetBrains',
+  },
+  {
+    href: 'https://2027.boilingfrogs.pl/',
+    src: '/partners/boiling-frogs.png',
+    alt: 'Boiling Frogs',
+  },
+  {
+    href: 'https://omhconf.pl/',
+    src: '/partners/oh-my-hack-white.png',
+    alt: 'Oh My Hack',
+  },
 ];

@@ -11,13 +11,7 @@ export type PartnershipIcon =
   | {
       type: 'lucide';
       name:
-        | 'Bot'
-        | 'BookOpen'
-        | 'Code'
-        | 'Shield'
-        | 'Sun'
-        | 'TestTube'
-        | 'Users';
+        'Bot' | 'BookOpen' | 'Code' | 'Shield' | 'Sun' | 'TestTube' | 'Users';
       className: string;
     };
 
@@ -45,6 +39,96 @@ export interface Partnership {
 }
 
 export const partnerships: Partnership[] = [
+  {
+    name: 'Oh My Hack 2026',
+    website: 'https://omhconf.pl/',
+    description:
+      'Jedna z największych konferencji poświęconych cyberbezpieczeństwu w Polsce — 2 grudnia 2026 na PGE Narodowym w Warszawie. meet.js jest partnerem społecznościowym wydarzenia.',
+    details: [
+      '2 grudnia 2026, PGE Narodowy, Warszawa',
+      'Tematy: ataki na polski sektor energetyczny, podatności mObywatela i EUDI Wallet, bezpieczeństwo IoT, OSINT oraz wyzwania AI',
+      'Na scenie m.in. Wojciech Dworakowski (Securing), Michał Bentkowski (Google), Kacper Szurek (szurek.tv), Grzegorz Tworek (Microsoft) i Marcin Dudek (CERT Polska)',
+      'Dodatkowe 10% zniżki na rejestracje indywidualne dla społeczności meet.js z kodem MEETJS10',
+    ],
+    goals: [
+      'Promowanie praktycznej wiedzy z obszaru cybersecurity wśród społeczności developerów JavaScript',
+      'Wzajemna widoczność meet.js na stronie i w materiałach Oh My Hack oraz promocja wydarzenia w kanałach meet.js',
+      'Udostępnienie dedykowanego kodu rabatowego MEETJS10 (-10%) dla uczestników ze społeczności',
+    ],
+    location: 'Warszawa, PGE Narodowy',
+    contact: 'https://omhconf.pl/',
+    icon: {
+      type: 'image',
+      src: '/partners/oh-my-hack-white.png',
+      alt: 'Oh My Hack',
+      width: 112,
+      height: 14,
+      className: 'h-5 w-auto object-contain',
+    },
+    gradient: 'from-slate-900 via-fuchsia-700 to-teal-500',
+    specialOffer: {
+      title: '10% zniżki – kod MEETJS10',
+      description:
+        'Skorzystaj z dodatkowych 10% rabatu na rejestracje indywidualne na Oh My Hack 2026 z kodem MEETJS10!',
+      link: 'https://eventory.cc/event/oh-my-hack-2026/tickets?utm_source=meetjs&utm_medium=community_partner&utm_campaign=oh-my-hack-2026',
+      linkText: 'Kup bilet ze zniżką',
+    },
+  },
+  {
+    name: 'Devoxx Poland 2027',
+    website: 'https://devoxx.pl/',
+    description:
+      'Jedna z największych konferencji dla developerów w Polsce — czerwiec 2027 w Krakowie (ICE Kraków). Choć wywodzi się z ekosystemu Java/JVM, obejmuje również ścieżki webowe, architekturę i AI. meet.js jest partnerem medialnym wydarzenia.',
+    details: [
+      'Czerwiec 2027, ICE Kraków Congress Centre, Kraków',
+      'Ścieżki obejmujące m.in. technologie webowe, architekturę oprogramowania, cloud i AI',
+      'Wzajemna wymiana logo na stronach internetowych oraz promocja w newsletterach, na Discordzie i w social mediach',
+    ],
+    goals: [
+      'Wzajemna widoczność społeczności meet.js i Devoxx Poland w polskim ekosystemie IT',
+      'Promocja ścieżek webowych i konferencji wśród developerów JavaScript, także podczas krakowskich meetupów',
+      'Budowanie długofalowej współpracy z jednym z największych wydarzeń developerskich w kraju',
+    ],
+    location: 'Kraków, ICE Kraków',
+    contact: 'https://devoxx.pl/',
+    icon: {
+      type: 'image',
+      src: '/partners/devoxx-poland.svg',
+      alt: 'Devoxx Poland',
+      width: 64,
+      height: 32,
+      className: 'h-8 w-auto object-contain',
+    },
+    gradient: 'from-orange-500 to-amber-500',
+  },
+  {
+    name: 'Boiling Frogs 2027',
+    website: 'https://2027.boilingfrogs.pl/',
+    description:
+      'Konferencja poświęcona rzemiosłu programistycznemu (Software Craftsmanship) — 20 marca 2027 we Wrocławskim Centrum Kongresowym. meet.js jest oficjalnym partnerem medialnym wydarzenia.',
+    details: [
+      '20 marca 2027, Wrocławskie Centrum Kongresowe (ul. Wystawowa 1), Wrocław',
+      'Jednodniowa konferencja IT skupiona na fundamentalnej wiedzy, architekturze, jakości kodu i dobrych praktykach niezależnych od konkretnych frameworków',
+      'Logo meet.js na stronie partnerów oraz materiałach drukowanych (roll-up, plakat)',
+      '1 darmowa wejściówka do rozdania w konkursie dla społeczności meet.js',
+    ],
+    goals: [
+      'Promowanie rzemiosła programistycznego i dobrych praktyk inżynierskich w społeczności meet.js',
+      'Wzajemna promocja w kanałach społecznościowych i podczas wrocławskich meetupów meet.js',
+      'Konkurs z darmową wejściówką na konferencję dla członków społeczności',
+    ],
+    location: 'Wrocław, Wrocławskie Centrum Kongresowe',
+    contact: 'https://2027.boilingfrogs.pl/',
+    icon: {
+      type: 'image',
+      src: '/partners/boiling-frogs-icon.png',
+      alt: 'Boiling Frogs',
+      width: 32,
+      height: 32,
+      className: 'h-8 w-8 object-contain',
+    },
+    gradient: 'from-lime-500 to-cyan-500',
+  },
   {
     name: 'Dzień Programisty',
     website: 'https://dzienprogramisty.pl/',
@@ -169,6 +253,140 @@ export const partnerships: Partnership[] = [
         'Użyj kodu MEETJS15 przy zakupie biletu na WAWTech+Summer 2026 i zaoszczędź 15%!',
       link: 'https://wawtech.io/summer',
       linkText: 'Kup bilet ze zniżką',
+    },
+  },
+  {
+    name: 'SmashingConf Amsterdam 2027',
+    website: 'https://smashingconf.com/amsterdam-2027',
+    description:
+      'In-person conference and workshops for designers, UI engineers and UX professionals by Smashing Magazine — May 18–21, 2027 at Pathé Tuschinski in Amsterdam. meet.js is an official media partner.',
+    details: [
+      'May 18–21, 2027 at Pathé Tuschinski, Amsterdam (conference May 19–20, full-day workshops May 18 & 21)',
+      'Single-track practical sessions on design systems, modern CSS, accessibility, Figma, UX and AI-driven workflows',
+      'meet.js logo on the SmashingConf Amsterdam partner page and featured in the Smashing Members newsletter (25K members)',
+      'Exclusive 15% community discount for meet.js members (code welovecommunity)',
+    ],
+    goals: [
+      'Continuing our long-term media partnership with Smashing Magazine across European editions',
+      'Connecting Polish front-end developers and UI engineers with the international Smashing community',
+      'Sharing an exclusive 15% ticket discount with meet.js members',
+    ],
+    location: 'Amsterdam, Netherlands (Pathé Tuschinski)',
+    contact: 'https://smashingconf.com/amsterdam-2027',
+    icon: {
+      type: 'image',
+      src: '/partners/smashingconf.svg',
+      alt: 'SmashingConf Amsterdam 2027',
+      width: 64,
+      height: 32,
+      className: 'h-8 w-auto object-contain',
+    },
+    gradient: 'from-red-600 to-amber-400',
+    specialOffer: {
+      title: '15% Discount - Code welovecommunity',
+      description:
+        'Use code welovecommunity for 15% off tickets to SmashingConf Amsterdam 2027',
+      link: 'https://ti.to/smashingmagazine/smashingconf-amsterdam-2027/discount/welovecommunity?utm_source=meetjs&utm_medium=community_partner&utm_campaign=smashingconf-amsterdam-2027',
+      linkText: 'Get 15% Off',
+    },
+  },
+  {
+    name: 'SmashingConf AI 2027 Conference',
+    website: 'https://smashingconf.com/ai-2027-conference/',
+    description:
+      'Friendly, practical online conference for designers and developers on AI by Smashing Magazine — showing, not telling, how to integrate AI in daily work and what to expect in 2027.',
+    details: [
+      'December 1, 2026, live and online (Zoom), 5 PM–9 PM CET',
+      'Speakers: Vitaly Friedman, Brad Frost, Christine Vallaure, TJ Pitre (Figma)',
+      'AI-ready design systems, AI-driven research, designing for trust in AI, Figma MCPs',
+      'Breakout sessions to answer your questions, access to all recordings, slides and toolkits',
+      'Tickets €50; complimentary ticket for a meet.js community giveaway',
+      'meet.js logo on the SmashingConf partner page and in the Smashing Members newsletter (25K members)',
+    ],
+    goals: [
+      'Mutual promotion between meet.js and SmashingConf (AI 2027 Conference first, SmashingConf Amsterdam 2027 next)',
+      'Bringing practical AI knowledge to Polish front-end developers and UI engineers',
+      'Building a long-term media partnership with Smashing Magazine',
+    ],
+    location: 'Online',
+    contact: 'https://smashingconf.com/ai-2027-conference/',
+    icon: {
+      type: 'image',
+      src: '/partners/smashingconf-ai-2027.svg',
+      alt: 'SmashingConf AI 2027 Conference',
+      width: 32,
+      height: 32,
+    },
+    gradient: 'from-red-600 to-amber-400',
+  },
+  {
+    name: 'React Day Berlin 2026',
+    website: 'https://reactday.berlin/',
+    description:
+      'Hybrid conference of all things React, gathering OSS authors, top trainers and speakers, and web engineers from across the globe in Berlin and online.',
+    details: [
+      'Hybrid format: December 4, 2026 in-person at KOSMOS Berlin (Karl-Marx-Allee 131A) and December 7 remote',
+      'Talks on React, React Native, full-stack architecture and AI-assisted development',
+      'Co-located with AI Coding Summit Berlin 2026',
+      'meet.js logo in the partners section on reactday.berlin',
+      'Mutual promotion on social media',
+    ],
+    goals: [
+      'Bringing the European React community together for learning and networking',
+      'Showcasing the latest trends and best practices in React development',
+      'Building connections between meet.js members and the international React community',
+    ],
+    location: 'Berlin, Germany & Online',
+    contact: 'https://reactday.berlin/',
+    icon: {
+      type: 'image',
+      src: '/discounts/react-day-berlin.svg',
+      alt: 'React Day Berlin',
+      width: 32,
+      height: 32,
+    },
+    gradient: 'from-sky-600 to-teal-400',
+    specialOffer: {
+      title: '15% Discount - Code MEETJS',
+      description:
+        'Use code MEETJS for 15% off tickets to React Day Berlin 2026',
+      link: 'https://ti.to/gitnation/react-day-berlin-2026/discount/MEETJS',
+      linkText: 'Get 15% Off',
+    },
+  },
+  {
+    name: 'AI Coding Summit Berlin 2026',
+    website: 'https://aicodingsummit.com/berlin/',
+    description:
+      'A new in-person gathering for the European AI developer community — a no-hype, practitioner-led look at how AI-assisted development works at scale.',
+    details: [
+      'Hybrid format: December 4, 2026 in-person at KOSMOS Berlin (Karl-Marx-Allee 131A) and December 7 remote',
+      'Real workflows, repeatable techniques and deep dives into AI coding tools, agents and patterns',
+      'Co-located with React Day Berlin 2026',
+      'meet.js logo in the partners section on aicodingsummit.com',
+      'Mutual promotion on social media',
+    ],
+    goals: [
+      'Sharing practical, production-tested approaches to AI-assisted software development',
+      'Connecting European developers working with AI coding tools',
+      'Building connections between meet.js members and the international AI developer community',
+    ],
+    location: 'Berlin, Germany & Online',
+    contact: 'https://aicodingsummit.com/berlin/',
+    icon: {
+      type: 'image',
+      src: '/discounts/ai-coding-summit-berlin.svg',
+      alt: 'AI Coding Summit',
+      width: 32,
+      height: 32,
+    },
+    gradient: 'from-violet-700 to-fuchsia-600',
+    specialOffer: {
+      title: '15% Discount - Code MEETJS',
+      description:
+        'Use code MEETJS for 15% off tickets to AI Coding Summit Berlin 2026',
+      link: 'https://ti.to/gitnation/ai-coding-summit-berlin-2026/discount/MEETJS',
+      linkText: 'Get 15% Off',
     },
   },
   {

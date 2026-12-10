@@ -48,6 +48,7 @@ const records = {
     'jakub-wasik',
     event('meet.js Wrocław 2026-10-15', 'Wrocław', '15.10.2026'),
     event('meet.js Łódź 10/2026', 'Łódź', '22.10.2026'),
+    event('meet.js Bielsko-Biała #25', 'Bielsko-Biała', '03.12.2026'),
   ),
   'michal-hadrysiak': [],
 } as const satisfies Record<ParticipantSlug, AttendanceRecord[]>;

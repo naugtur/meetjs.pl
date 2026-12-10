@@ -53,7 +53,7 @@ Production renders live Crossweb/Discord data, which a local build cannot reprod
 
 ```bash
 pnpm parity:fixtures                       # terminal 1: fake Crossweb events + speakers on :3999
-pnpm parity:next-baseline 8625d93 3100     # terminal 2: Next.js from git (worktree in .parity/next-baseline)
+pnpm parity:next-baseline 1bcd85c 3100     # terminal 2: Next.js from git (worktree in .parity/next-baseline)
 
 # terminal 3: the Nuxt app on the same fixtures (the production server does not read .env)
 export EVENTS_API_URL=http://127.0.0.1:3999/crossweb/events \

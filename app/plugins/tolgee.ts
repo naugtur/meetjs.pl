@@ -45,8 +45,7 @@ export default defineNuxtPlugin({
     if (import.meta.client) {
       onNuxtReady(() => {
         const context = nuxtApp.vueApp._context.provides.tolgeeContext as
-          | Ref<TolgeeVueContext>
-          | undefined;
+          Ref<TolgeeVueContext> | undefined;
         if (context) context.value.isInitialRender = false;
       });
       watch(language, (value) => tolgee.changeLanguage(value));

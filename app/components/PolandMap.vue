@@ -3,6 +3,7 @@ import { useTranslate } from '@tolgee/vue';
 import { ADDITIONAL_EVENTS } from '~~/src/content/additionalEvents';
 import type { City } from '~~/src/content/cities';
 import type { EventType } from '~~/src/types/event';
+import { getEventDateRange } from '~~/src/utils/eventUtils';
 
 const props = withDefaults(
   defineProps<{ cities: City[]; events?: EventType[] }>(),
@@ -41,16 +42,15 @@ const getCityEventStatus = (cityName: string) => {
   const cityEvents = props.events.filter((event) => event.city === cityName);
 
   for (const event of cityEvents) {
-    const [day, month, year] = event.date.split('.');
-    const [hours, minutes] = event.time.split(':');
+    const range = getEventDateRange(event);
+    if (!range) {
+      continue;
+    }
 
-    const eventDate = new Date(+year!, +month! - 1, +day!, +hours!, +minutes!);
-    const eventEndDate = new Date(eventDate.getTime() + 3 * 60 * 60 * 1000);
-
-    if (now >= eventDate && now <= eventEndDate) {
+    if (now >= range.start && now <= range.end) {
       return 'in-progress';
     }
-    if (now < eventDate) {
+    if (now < range.start) {
       return 'upcoming';
     }
   }

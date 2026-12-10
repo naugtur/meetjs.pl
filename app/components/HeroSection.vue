@@ -46,7 +46,10 @@ const { t } = useTranslate();
         </a>
       </div>
 
-      <AwardNomination />
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-5 px-4">
+        <JSHeroAwardBadge />
+        <AwardNomination />
+      </div>
     </div>
   </header>
 </template>

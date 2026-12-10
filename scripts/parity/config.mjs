@@ -147,6 +147,7 @@ export const PAGES = [
   page('/passport/adrian-romanski'),
   page('/passport/michal-hadrysiak'),
   page('/jsnation-award', { masks: ['iframes'] }),
+  page('/js-hero-2026', { masks: ['iframes'] }),
   page('/futureconf'),
   page('/wdi'),
   page('/14-birthday', { hide: ['confetti'] }),

@@ -5,7 +5,11 @@ import IconClock from '~icons/fa6-solid/clock';
 import IconLocationDot from '~icons/fa6-solid/location-dot';
 import IconMicrophoneLines from '~icons/fa6-solid/microphone-lines';
 import type { EventType } from '~~/src/types/event';
-import { getEventWeekDay, isConferenceEvent } from '~~/src/utils/eventUtils';
+import {
+  getEventDateRange,
+  getEventWeekDay,
+  isConferenceEvent,
+} from '~~/src/utils/eventUtils';
 
 const props = defineProps<{ event: EventType }>();
 
@@ -13,24 +17,24 @@ const { t } = useTranslate();
 const locale = useLocale();
 const now = useRenderNow();
 
-// Create date in local timezone
-const eventDate = computed(() => {
-  const [day, month, year] = props.event.date.split('.');
-  const [hours, minutes] = props.event.time.split(':');
-  return new Date(+year!, +month! - 1, +day!, +hours!, +minutes!);
-});
+// Start and end in the local timezone; null for an invalid date
+const dateRange = computed(() => getEventDateRange(props.event));
+const eventDate = computed(() => dateRange.value?.start ?? null);
+const eventEndDate = computed(() => dateRange.value?.end ?? null);
 
-// Calculate event end time (3 hours after start)
-const eventEndDate = computed(
-  () => new Date(eventDate.value.getTime() + 3 * 60 * 60 * 1000),
+const isUpcoming = computed(
+  () => eventDate.value !== null && now < eventDate.value,
 );
-
-const isUpcoming = computed(() => now < eventDate.value);
 const isInProgress = computed(
-  () => now >= eventDate.value && now <= eventEndDate.value,
+  () =>
+    eventDate.value !== null &&
+    eventEndDate.value !== null &&
+    now >= eventDate.value &&
+    now <= eventEndDate.value,
 );
 const isToday = computed(
   () =>
+    eventDate.value !== null &&
     now.getDate() === eventDate.value.getDate() &&
     now.getMonth() === eventDate.value.getMonth() &&
     now.getFullYear() === eventDate.value.getFullYear(),
@@ -38,7 +42,9 @@ const isToday = computed(
 const isConference = computed(() => isConferenceEvent(props.event.type));
 
 // formatDistanceToNow with the render time, so SSR and hydration agree
-const startsIn = computed(() => formatDistance(eventDate.value, now));
+const startsIn = computed(() =>
+  eventDate.value ? formatDistance(eventDate.value, now) : '',
+);
 
 const statusText = computed(() =>
   isInProgress.value
@@ -85,7 +91,10 @@ const statusText = computed(() =>
           {{ t('event_card.conference') }}
         </div>
       </div>
-      <p v-if="eventDate.getTime() > 0" class="text-sm text-muted-foreground">
+      <p
+        v-if="eventDate && eventDate.getTime() > 0"
+        class="text-sm text-muted-foreground"
+      >
         {{ statusText }}
       </p>
     </UiCardHeader>

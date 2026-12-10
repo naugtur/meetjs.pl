@@ -5,13 +5,13 @@
 #
 #   scripts/parity/next-baseline.sh [git-ref] [port]
 #
-# Defaults: ref 8625d93 (last Next.js commit), port 3100. Expects the fixtures
+# Defaults: ref 1bcd85c (last ported Next.js commit), port 3100. Expects the fixtures
 # server on 127.0.0.1:3999 (pnpm parity:fixtures). Set PNPM to override the
 # pnpm binary, SKIP_BUILD=1 to restart without rebuilding.
 
 set -euo pipefail
 
-REF="${1:-8625d93}"
+REF="${1:-1bcd85c}"
 PORT="${2:-3100}"
 PNPM="${PNPM:-pnpm}"
 ROOT="$(git rev-parse --show-toplevel)"
