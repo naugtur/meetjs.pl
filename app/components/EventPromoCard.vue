@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Calendar, ExternalLink, MapPin } from 'lucide-vue-next';
 import type { Promo } from '~~/src/types/promo';
+import { EVENTS_TIME_ZONE } from '~~/src/utils/eventUtils';
 
 defineProps<{ promo: Promo }>();
 
@@ -17,6 +18,7 @@ const formatDate = (dateString: string) =>
     year: 'numeric',
     month: 'long',
     day: 'numeric',
+    timeZone: EVENTS_TIME_ZONE,
   });
 </script>
 

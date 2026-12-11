@@ -12,5 +12,5 @@
 
 # pnpm
 pnpm-lock.yaml
-# parity tooling output
+# output of the former Next.js → Nuxt comparison tooling
 /.parity

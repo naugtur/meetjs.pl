@@ -9,6 +9,7 @@ import {
   getEventDateRange,
   getEventWeekDay,
   isConferenceEvent,
+  isSamePolishDay,
 } from '~~/src/utils/eventUtils';
 
 const props = defineProps<{ event: EventType }>();
@@ -17,7 +18,7 @@ const { t } = useTranslate();
 const locale = useLocale();
 const now = useRenderNow();
 
-// Start and end in the local timezone; null for an invalid date
+// Start and end of the event; null for an invalid date
 const dateRange = computed(() => getEventDateRange(props.event));
 const eventDate = computed(() => dateRange.value?.start ?? null);
 const eventEndDate = computed(() => dateRange.value?.end ?? null);
@@ -33,11 +34,7 @@ const isInProgress = computed(
     now <= eventEndDate.value,
 );
 const isToday = computed(
-  () =>
-    eventDate.value !== null &&
-    now.getDate() === eventDate.value.getDate() &&
-    now.getMonth() === eventDate.value.getMonth() &&
-    now.getFullYear() === eventDate.value.getFullYear(),
+  () => eventDate.value !== null && isSamePolishDay(now, eventDate.value),
 );
 const isConference = computed(() => isConferenceEvent(props.event.type));
 

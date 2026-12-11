@@ -21,29 +21,17 @@ const baseEvent: EventType = {
   topic: ['Testing', 'Vue'],
 };
 
-// Formats a Date as DD.MM.YYYY
-const formatDate = (date: Date): string => {
-  const day = String(date.getDate()).padStart(2, '0');
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  return `${day}.${month}.${date.getFullYear()}`;
-};
-
-// Formats a Date as HH:MM
-const formatTime = (date: Date): string =>
-  `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
-
 const renderEvent = (event: EventType) =>
   renderSuspended(EventCard, { props: { event } });
 
-const eventAt = (date: Date, overrides: Partial<EventType> = {}) => ({
-  ...baseEvent,
-  date: formatDate(date),
-  time: formatTime(date),
-  ...overrides,
-});
+const eventAt = (
+  date: string,
+  time: string,
+  overrides: Partial<EventType> = {},
+) => ({ ...baseEvent, date, time, ...overrides });
 
 describe('EventCard', () => {
-  // A fixed "now" for consistent relative times
+  // A fixed "now" for consistent relative times: noon in Poland
   const mockNow = new Date('2025-04-16T12:00:00+02:00');
 
   beforeEach(() => {
@@ -58,9 +46,7 @@ describe('EventCard', () => {
   });
 
   it('renders an upcoming event today', async () => {
-    const eventDate = new Date(mockNow);
-    eventDate.setHours(14, 0, 0); // Today, 2 hours from now
-    const event = eventAt(eventDate);
+    const event = eventAt('16.04.2025', '14:00'); // Today, 2 hours from now
 
     await renderEvent(event);
 
@@ -79,10 +65,7 @@ describe('EventCard', () => {
   });
 
   it('renders an event in progress', async () => {
-    const eventDate = new Date(mockNow);
-    eventDate.setHours(11, 0, 0); // Today, started an hour ago
-
-    await renderEvent(eventAt(eventDate));
+    await renderEvent(eventAt('16.04.2025', '11:00')); // Started an hour ago
 
     expect(
       screen.getByText("🎉 Live now! Why aren't you here?"),
@@ -96,11 +79,7 @@ describe('EventCard', () => {
   });
 
   it('renders a future event (not today)', async () => {
-    const eventDate = new Date(mockNow);
-    eventDate.setDate(eventDate.getDate() + 1);
-    eventDate.setHours(14, 0, 0); // Tomorrow at 2 PM
-
-    await renderEvent(eventAt(eventDate));
+    await renderEvent(eventAt('17.04.2025', '14:00')); // Tomorrow at 2 PM
 
     expect(screen.getByText(/^Starts in (about )?1 day$/)).toBeInTheDocument();
     const card = screen.getByTestId('event-card-wrapper');
@@ -110,11 +89,7 @@ describe('EventCard', () => {
   });
 
   it('renders a past event', async () => {
-    const eventDate = new Date(mockNow);
-    eventDate.setDate(eventDate.getDate() - 1);
-    eventDate.setHours(14, 0, 0); // Yesterday at 2 PM
-
-    await renderEvent(eventAt(eventDate));
+    await renderEvent(eventAt('15.04.2025', '14:00')); // Yesterday at 2 PM
 
     expect(screen.getByText('Event ended')).toBeInTheDocument();
     const card = screen.getByTestId('event-card-wrapper');
@@ -126,12 +101,8 @@ describe('EventCard', () => {
   });
 
   it('shows "Location TBA" when the address is missing', async () => {
-    const eventDate = new Date(mockNow);
-    eventDate.setDate(eventDate.getDate() + 1);
-    eventDate.setHours(14, 0, 0);
-
     await renderEvent(
-      eventAt(eventDate, { address: null, city: 'Known City' }),
+      eventAt('17.04.2025', '14:00', { address: null, city: 'Known City' }),
     );
 
     expect(screen.getByText('Location TBA')).toBeInTheDocument();
@@ -141,10 +112,7 @@ describe('EventCard', () => {
   });
 
   it('marks conferences and links to registration', async () => {
-    const eventDate = new Date(mockNow);
-    eventDate.setDate(eventDate.getDate() + 3);
-
-    await renderEvent(eventAt(eventDate, { type: 'Konferencja' }));
+    await renderEvent(eventAt('19.04.2025', '12:00', { type: 'Konferencja' }));
 
     expect(screen.getByTestId('event-card-wrapper')).toHaveClass(
       'border-amber-400',
@@ -154,7 +122,7 @@ describe('EventCard', () => {
   });
 
   it('handles an upcoming HH:MM-HH:MM time range', async () => {
-    await renderEvent(eventAt(mockNow, { time: '14:00-17:30' }));
+    await renderEvent(eventAt('16.04.2025', '14:00-17:30'));
 
     expect(
       screen.getByText(/^🎯 Today! Starts in about 2 hours$/),
@@ -164,7 +132,7 @@ describe('EventCard', () => {
 
   it('ends an event at the end of its time range', async () => {
     // Ended 30 minutes before mockNow, despite being < 3h after the start
-    await renderEvent(eventAt(mockNow, { time: '10:00-11:30' }));
+    await renderEvent(eventAt('16.04.2025', '10:00-11:30'));
 
     expect(screen.getByText('Event ended')).toBeInTheDocument();
     expect(

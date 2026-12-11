@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Calendar, ExternalLink, TrendingUp, Users } from 'lucide-vue-next';
 import type { CommunityItem } from '~~/src/content/communityParticipation';
+import { EVENTS_TIME_ZONE } from '~~/src/utils/eventUtils';
 
 const props = defineProps<{ item: CommunityItem }>();
 
@@ -44,6 +45,7 @@ const endDateLabel = computed(() =>
     ? new Date(props.item.endDate).toLocaleDateString('en-US', {
         month: 'short',
         day: 'numeric',
+        timeZone: EVENTS_TIME_ZONE,
       })
     : '',
 );

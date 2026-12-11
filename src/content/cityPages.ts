@@ -23,7 +23,7 @@ export interface CityPageMetadata {
   title: string;
   description: string;
   keywords?: string;
-  /** City name passed to the OG image (/api/og?city=…) */
+  /** City name shown on the OG image (OgImage/City.takumi.vue) */
   ogImageCity?: string;
   /** Whether the page sets its own Twitter card */
   twitter?: boolean;

@@ -1,4 +1,3 @@
-import { fileURLToPath } from 'node:url';
 import Icons from 'unplugin-icons/nuxt';
 import { IMAGE_WIDTHS } from './app/utils/images';
 
@@ -40,11 +39,18 @@ export default defineNuxtConfig({
     '@nuxt/image',
     '@nuxt/fonts',
     '@nuxt/eslint',
-    '@vercel/analytics/nuxt',
-    '@vercel/speed-insights/nuxt',
+    'nuxt-og-image',
   ],
 
   devtools: { enabled: true },
+
+  // Absolute URLs of OG images (nuxt-og-image, app/components/OgImage/);
+  // without it, e.g. on localhost, they use the host of the request
+  site: {
+    url: process.env.SITE_URL?.startsWith('https:')
+      ? process.env.SITE_URL
+      : undefined,
+  },
 
   css: ['~/assets/css/main.css'],
 
@@ -102,21 +108,6 @@ export default defineNuxtConfig({
     typedPages: true,
   },
 
-  nitro: {
-    // Shared across Vercel functions; memory elsewhere.
-    storage: process.env.VERCEL
-      ? { cache: { driver: 'vercel-runtime-cache' } }
-      : {},
-    // The logo is inlined into OG images (satori fetches <img> URLs).
-    serverAssets: [
-      {
-        baseName: 'og',
-        dir: fileURLToPath(new URL('./public', import.meta.url)),
-        pattern: 'logo.svg',
-      },
-    ],
-  },
-
   typescript: {
     strict: true,
     // jest-dom matchers for the component tests in app/
@@ -150,14 +141,13 @@ export default defineNuxtConfig({
       'dzienprogramisty.pl',
       'thehacksummit.com',
     ],
-    // Rotate photos by their EXIF orientation like the Next.js and Vercel
-    // optimizers do (e.g. public/IMG_0093.JPG on /14-birthday).
     ipx: {
+      // Rotate photos by their EXIF orientation (e.g. public/IMG_0093.JPG on
+      // /14-birthday)
       sharpOptions: { autoOrient: true },
-    },
-    vercel: {
-      minimumCacheTTL: 2_678_400, // 31 days - images rarely change
-      formats: ['image/webp'],
+      // 31 days: images rarely change and IPX has no cache of its own, so
+      // every request that browsers do not cache resizes the image again
+      maxAge: 2_678_400,
     },
   },
 

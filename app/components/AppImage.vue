@@ -4,7 +4,7 @@ import type { HTMLAttributes, StyleValue } from 'vue';
 /**
  * Drop-in replacement for next/image: same props, same srcset widths and the
  * same markup (lazy loading, async decoding, `fill` positioning, SVGs served
- * as-is). URLs come from @nuxt/image (IPX locally, Vercel optimizer on Vercel).
+ * as-is). URLs come from @nuxt/image (IPX).
  */
 const props = withDefaults(
   defineProps<{

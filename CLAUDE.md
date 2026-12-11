@@ -21,7 +21,7 @@ pnpm dev              # Nuxt dev server (Vite) on http://localhost:3000
 ### Building
 
 ```bash
-pnpm build            # Production build into .output/ (Nitro; the Vercel preset is picked automatically on Vercel)
+pnpm build            # Production build into .output/ (Nitro, node-server preset)
 pnpm preview          # Run the production build locally
 pnpm start            # node .output/server/index.mjs
 ```
@@ -52,19 +52,6 @@ pnpm tolgee:push      # Push translations to Tolgee (only `en` is pushed, see .t
 pnpm tolgee:sync      # Sync keys extracted from app/**/*.{vue,ts} with the Tolgee project
 ```
 
-### Parity Tooling (Next.js → Nuxt migration)
-
-```bash
-pnpm parity:fixtures       # Fixture server for Crossweb events/speakers (port 3999)
-pnpm parity:next-baseline  # Build and start the last Next.js commit in a worktree (port 3100)
-pnpm parity:run            # Capture two running sites at the same time and compare them
-pnpm parity:snapshot       # Capture one site (HTTP, SEO tags, content, runtime errors, screenshots)
-pnpm parity:compare        # Compare two snapshots (HTML + Markdown report in .parity/reports/)
-pnpm parity:functional     # Run the functional scenarios (navigation, filters, clipboard, …)
-```
-
-See `scripts/parity/README.md`. Output goes to `.parity/` (gitignored).
-
 ### Other
 
 ```bash
@@ -82,8 +69,7 @@ pnpm screenshots:generate  # Puppeteer: capture thumbnails of src/content/mediaI
 - **Zod 4** for runtime validation of env and external API responses (passport types are Zod schemas too, used for typing only)
 - **Vitest 5** + `@nuxt/test-utils` + Testing Library (Vue) + happy-dom + `fast-check` (property-based tests)
 - **@nuxt/image** (`<AppImage>`), **@nuxt/fonts** (Montserrat), **unplugin-icons** (Font Awesome), `lucide-vue-next`
-- **@vercel/og** (satori) for OG images
-- **Vercel** Analytics & Speed Insights (Nuxt modules)
+- **nuxt-og-image** with the **Takumi** renderer (`@takumi-rs/core`, native) for OG images
 - Other: `embla-carousel-vue` (+ autoplay), `reka-ui`, `date-fns`, `class-variance-authority`, `clsx`, `tailwind-merge`
 
 ### Project Structure
@@ -103,14 +89,14 @@ app/                            # Nuxt app (srcDir)
 ├── composables/                # useSiteMeta, useRootHead, useLanguage/useLocale, useMenuLinks,
 │                               #   useSiteData (API fetches), useRenderNow, useCopyToClipboard, …
 ├── plugins/                    # tolgee.ts (i18n), scroll-behavior.client.ts
-├── utils/                      # cn(), cva variants, image widths, OG/JSON-LD helpers, confetti engine
+├── utils/                      # cn(), cva variants, image widths, JSON-LD helpers, confetti engine
 ├── types/                      # Ambient types (geolocation element)
 └── assets/css/main.css         # Tailwind layers + shadcn CSS variables + font fallback
 server/                         # Nitro
-├── api/                        # /api/events, /api/speakers, /api/discord, /api/og, /api/mocked/crossweb
-├── routes/                     # /robots.txt, /sitemap.xml, /discounts/opengraph-image.png
+├── api/                        # /api/events, /api/speakers, /api/discord, /api/mocked/crossweb
+├── routes/                     # /robots.txt, /sitemap.xml
 ├── plugins/env.ts              # Validates the environment at startup
-└── utils/                      # crossweb.ts, discord.ts (cached fetchers), env.ts, og.ts
+└── utils/                      # crossweb.ts, discord.ts (cached fetchers), env.ts
 src/                            # Framework-agnostic code shared by app/ and server/ (import via ~~/src/…)
 ├── content/                    # Site content as typed TS data (see Content Management)
 │   └── passport/               # Passport participants, attendance records, eligible cities
@@ -124,7 +110,7 @@ messages/{en,pl}.json           # Static translations (bundled; synced with Tolg
 public/                         # Static assets: city/<slug>/ (covers, organizers), partners/, assets/brand/,
                                 #   brand/wallpapers/, media/screenshots/, og-image.png, llms.txt, favicon.ico
 nuxt.config.ts                  # Modules, runtime config, redirects, image/font config
-scripts/                        # generate-media-screenshots.cjs (Puppeteer), parity/ (migration tooling)
+scripts/                        # generate-media-screenshots.cjs (Puppeteer)
 deploy/                         # Server side of deployments to cyber_Folks (see deploy/README.md)
 .github/workflows/              # ci.yml (checks and build), deploy.yml (deployment of `main`)
 docs/                           # Screenshots + social-media promo campaigns
@@ -135,7 +121,7 @@ Code in `src/` uses relative imports and no framework APIs. `app/` and `server/`
 ### Rendering & Caching Model
 
 - Every page is server-rendered on demand by Nitro and hydrated in the browser. The language comes from the request (cookie / `Accept-Language`), so pages are not prerendered.
-- External data is fetched on the server only (`server/utils/crossweb.ts`, `server/utils/discord.ts`) with Nitro `defineCachedFunction` (stale-while-revalidate; failures are not cached, a failed refresh keeps serving the previous data). The cache storage is memory locally and `vercel-runtime-cache` on Vercel (`nitro.storage`).
+- External data is fetched on the server only (`server/utils/crossweb.ts`, `server/utils/discord.ts`) with Nitro `defineCachedFunction` (stale-while-revalidate; failures are not cached, a failed refresh keeps serving the previous data). The cache storage is the memory of the server process.
 - Pages and components read that data through internal API routes with `useFetch` (`app/composables/useSiteData.ts`: `useUpcomingEvents`, `usePastEvents`, `useSpeakers`, `useDiscordServer`). Fixed keys make several components on one page share one request and one payload entry.
 - Time-dependent filtering (upcoming events, expired promos) runs per request, never from the cache. Components use `useRenderNow()` so the server time is reused during hydration (no mismatches); values resolved on the server (promo ticker order, newest community items, the random 2026 prediction) are kept in `useState`.
 - `routeRules` in `nuxt.config.ts` hold the redirects.
@@ -155,6 +141,7 @@ Code in `src/` uses relative imports and no framework APIs. `app/` and `server/`
 
 - `useSiteMeta(input)` (`app/composables/useSiteMeta.ts`) reproduces the Next.js Metadata API: root defaults (title, description, keywords, `og:*`, `twitter:*`, canonical) + a shallow per-page override — a page that sets `openGraph` or `twitter` replaces the whole object, `canonical` is inherited unless set. Tags are emitted in the same order as before. Call it once per page; pass a getter for translated values.
 - `useRootHead()` (`app.vue`, `error.vue`) sets `<html lang>`, `scroll-smooth`, author/creator/publisher, robots + googlebot, format detection, icons and the Organization JSON-LD.
+- Generated OG images: `defineOgImage('City', props, { width, height, alt })` (`nuxt-og-image`) on the full city pages and `/discounts`, rendered by Takumi from `app/components/OgImage/*.takumi.vue` at signed `/_og/d/…` URLs. It emits the `og:image` and `twitter:image` tags, so these pages set no `images` in `useSiteMeta`. Write the components with inline `:style`, flexbox and Montserrat (the module's Tailwind support needs v4); no emoji in `{{ }}` (it renders as escaped SVG).
 - `/robots.txt` and `/sitemap.xml` are Nitro routes (`server/routes/`); the sitemap is hand-maintained main pages + `CITIES`, `lastmod` = build date (`runtimeConfig.buildDate`).
 
 ### Content Management
@@ -182,16 +169,17 @@ Expired promos (past `expiresAt`) are filtered out at render time — `getActive
 
 ### Environment Variables
 
-| Variable                     | Required  | Read in                                                | Purpose                                                |
-| ---------------------------- | --------- | ------------------------------------------------------ | ------------------------------------------------------ |
-| `EVENTS_API_URL`             | yes (URL) | `server/utils/env.ts` (runtime)                        | Crossweb events API (locally: `/api/mocked/crossweb`)  |
-| `SITE_URL`                   | yes (URL) | `server/utils/env.ts` + `runtimeConfig.public` (build) | Canonical URLs, sitemap/robots, OG images              |
-| `DISCORD_SERVER_ID`          | yes       | `server/utils/env.ts` (runtime)                        | Discord widget                                         |
-| `SPEAKERS_API_URL`           | no (URL)  | `server/utils/env.ts` (runtime)                        | Crossweb speakers API                                  |
-| `SPEAKERS_API_TOKEN`         | no        | `server/utils/env.ts` (runtime)                        | Basic auth token for the speakers API                  |
-| `NEXT_PUBLIC_TOLGEE_API_KEY` | no        | `nuxt.config.ts` (build, development only)             | Tolgee API key (live translations, in-context editing) |
-| `NEXT_PUBLIC_TOLGEE_API_URL` | no        | `nuxt.config.ts` (build)                               | Tolgee API URL                                         |
-| `TOLGEE_API_KEY`             | no        | Tolgee CLI only (CI)                                   | Locally use `pnpm tolgee login` instead                |
+| Variable                     | Required      | Read in                                                | Purpose                                                |
+| ---------------------------- | ------------- | ------------------------------------------------------ | ------------------------------------------------------ |
+| `EVENTS_API_URL`             | yes (URL)     | `server/utils/env.ts` (runtime)                        | Crossweb events API (locally: `/api/mocked/crossweb`)  |
+| `SITE_URL`                   | yes (URL)     | `server/utils/env.ts` + `runtimeConfig.public` (build) | Canonical URLs, sitemap/robots, OG images              |
+| `DISCORD_SERVER_ID`          | yes           | `server/utils/env.ts` (runtime)                        | Discord widget                                         |
+| `SPEAKERS_API_URL`           | no (URL)      | `server/utils/env.ts` (runtime)                        | Crossweb speakers API                                  |
+| `SPEAKERS_API_TOKEN`         | no            | `server/utils/env.ts` (runtime)                        | Basic auth token for the speakers API                  |
+| `NUXT_APP_SECRET`            | in production | `server/utils/env.ts` (runtime)                        | Signs OG image URLs (32+ characters)                   |
+| `NEXT_PUBLIC_TOLGEE_API_KEY` | no            | `nuxt.config.ts` (build, development only)             | Tolgee API key (live translations, in-context editing) |
+| `NEXT_PUBLIC_TOLGEE_API_URL` | no            | `nuxt.config.ts` (build)                               | Tolgee API URL                                         |
+| `TOLGEE_API_KEY`             | no            | Tolgee CLI only (CI)                                   | Locally use `pnpm tolgee login` instead                |
 
 - `server/plugins/env.ts` validates the server variables with Zod at startup (fails fast, like `@t3-oss/env-nextjs` did). The names are those of the Next.js site; `NUXT_*` runtime config variables (`NUXT_EVENTS_API_URL`, …) work as a fallback.
 - `SITE_URL` is also read at build time as the default of `runtimeConfig.public.siteUrl` (`useSiteUrl()`, canonical and OG URLs), so set it for the build too (or `NUXT_PUBLIC_SITE_URL` at runtime).
@@ -208,9 +196,9 @@ Expired promos (past `expiresAt`) are filtered out at render time — `getActive
 
 ### Images
 
-- `<AppImage>` (`app/components/AppImage.vue`) replaces `next/image` with the same props and markup (srcset widths, `fill`, `priority`, lazy loading, SVGs unoptimized); URLs come from `@nuxt/image` — IPX locally, the Vercel image optimizer on Vercel (31-day cache).
+- `<AppImage>` (`app/components/AppImage.vue`) replaces `next/image` with the same props and markup (srcset widths, `fill`, `priority`, lazy loading, SVGs unoptimized); URLs come from `@nuxt/image` — IPX, cached by browsers for 31 days (`image.ipx.maxAge`), not on the server.
 - Remote images must be listed in `image.domains` in `nuxt.config.ts`.
-- IPX rotates photos by their EXIF orientation (`image.ipx.sharpOptions.autoOrient`), like the Vercel optimizer.
+- IPX rotates photos by their EXIF orientation (`image.ipx.sharpOptions.autoOrient`).
 
 ### CI & Deployment
 
@@ -258,7 +246,7 @@ Expired promos (past `expiresAt`) are filtered out at render time — `getActive
 
 City pages — `[city].vue` with content from `src/content/cityPages.ts` (unknown slug → 404), hardcoded English copy:
 
-- **Full (10)**: `/bialystok`, `/bielsko-biala`, `/gdansk`, `/katowice`, `/krakow`, `/lodz`, `/lublin`, `/poznan`, `/warszawa`, `/wroclaw` — `CityBanner`, `CityEventSection` (Crossweb events for the city), `CityLocalGroups`, `CityFaq`, `CityOrganizers`, `CityEmail` (subset varies per city); OG image via `/api/og?city=…`; `/warszawa` also embeds a LinkedIn post
+- **Full (10)**: `/bialystok`, `/bielsko-biala`, `/gdansk`, `/katowice`, `/krakow`, `/lodz`, `/lublin`, `/poznan`, `/warszawa`, `/wroclaw` — `CityBanner`, `CityEventSection` (Crossweb events for the city), `CityLocalGroups`, `CityFaq`, `CityOrganizers`, `CityEmail` (subset varies per city); OG image from `OgImage/City.takumi.vue`; `/warszawa` also embeds a LinkedIn post
 - **Placeholder (8)**: `/gliwice`, `/kielce`, `/olsztyn`, `/opole`, `/rzeszow`, `/szczecin`, `/torun`, `/zielona-gora` — static "looking for organizers" text
 
 Also: `app/error.vue` renders the 404 page. The navigation lists `/team` and `/sponsors` as `disabled: true` items — those routes do not exist.
@@ -274,8 +262,6 @@ Defined as `routeRules` in `nuxt.config.ts` (`statusCode: 308`):
 
 - **`GET /api/events?when=upcoming|past[&additional=0]`** — `server/api/events.get.ts`. Upcoming: Crossweb events + `ADDITIONAL_EVENTS` (unless `additional=0`), filtered to today … +6 months with in-progress events first; past: newest first. Used by the pages via `useFetch`.
 - **`GET /api/speakers`**, **`GET /api/discord`** — `server/api/*.get.ts`. Crossweb speakers (`[]` when unavailable) and the Discord widget summary (`null` when unavailable).
-- **`GET /api/og?city=<name>`** — `server/api/og.get.ts`. 1200×630 PNG via `@vercel/og` (same renderer and version as `next/og` before): the city name (default "Poland", max 100 chars) in white. The background `<img>` (`${SITE_URL}/assets/og-image-city.png`) has string `width`/`height`, which satori ignores, so — as before — it is not drawn. Used by the full city pages' metadata.
-- **`GET /discounts/opengraph-image.png`** — `server/routes/discounts/opengraph-image.png.get.ts`. `/discounts` OG image with the number of active deals at request time (rendering cached per count for 1 h). The logo is read from the `og` server assets (`public/logo.svg`).
 - **`GET /api/mocked/crossweb`** (`?old=1` for past events) — `server/api/mocked/crossweb.get.ts`. Mock of the Crossweb events API (dates relative to now); default `EVENTS_API_URL` in `.env.example`. Development only (404 in production builds).
 - **`GET /sitemap.xml`**, **`GET /robots.txt`** — `server/routes/`. Same output as before: allows all agents (explicit rules for GPTBot, Anthropic-AI, CCBot, Google-Extended, Bingbot), links the sitemap. Not in the sitemap: `/speakers`, `/passport`, `/community`, `/open-source`, `/futureconf`, `/wdi`, `/14-birthday`, `/2025-review`, `/how-to-become-an-organizer/tools`, `UNMAPPED_CITY_PAGES`.
 
@@ -317,7 +303,6 @@ Files in `public/` are served from the site root (e.g. `/llms.txt`, `/og-image.p
 
 ### Client-side Services and Embeds
 
-- **Vercel Analytics** (`@vercel/analytics/nuxt`; custom event `click_discord_invite` via `trackClientEvent` in `app/utils/analytics.ts`) and **Vercel Speed Insights** (`@vercel/speed-insights/nuxt`) — the site is hosted on Vercel (no `vercel.json` in the repo).
 - **YouTube** iframes (`youtube.com/embed/…`): `/videos`, `/jsnation-award`, `/js-hero-2026`.
 - **LinkedIn** post iframe: `/warszawa`.
 - **Browser Geolocation** (`<geolocation>` element with `navigator.geolocation` fallback) in `NearestCity.vue`; the nearest city is computed locally from `CITIES[].geo` + `UNMAPPED_CITY_PAGES` (no geocoding API). `geolocation` (like `search`) is registered as a custom element in `nuxt.config.ts`.
@@ -328,8 +313,7 @@ Files in `public/` are served from the site root (e.g. `/llms.txt`, `/og-image.p
 ### Tooling Only (not part of the runtime)
 
 - `scripts/generate-media-screenshots.cjs` — Puppeteer visits every `mediaItems` URL.
-- `scripts/parity/` — migration parity tooling (Puppeteer, pixelmatch); `next-baseline.sh` checks out the last Next.js commit into `.parity/next-baseline`.
-- `docs/social-media/*/generate-graphics.mjs` — `@vercel/og`; downloads fonts from Google Fonts into `.fonts/`.
+- `docs/social-media/*/generate-graphics.mjs` — Takumi; downloads fonts from Google Fonts into `.fonts/`.
 - Tolgee CLI (`pnpm tolgee:*`).
 
 ## Important Development Notes
@@ -338,7 +322,6 @@ Files in `public/` are served from the site root (e.g. `/llms.txt`, `/og-image.p
 
 - `ignore-scripts=true` in `.npmrc`; `allowBuilds` in `pnpm-workspace.yaml` blocks dependency build scripts (sharp works with its prebuilt `@img/*` binaries)
 - `@lavamoat/preinstall-always-fail` fails the install if lifecycle scripts run anyway
-- `overrides` in `pnpm-workspace.yaml` pins `@vercel/og`'s sharp to the version used by IPX (two sharp versions break libvips loading in the Nitro output)
 - Socket.dev warnings enabled on PRs
 
 ### Hydration
@@ -381,21 +364,31 @@ Edit `src/content/communityParticipation.ts` and add to the `COMMUNITY_PARTICIPA
 Promo materials (copy + graphics) live in `docs/social-media/<campaign-name>/`.
 See `docs/social-media/cyberfolks-meetjs/` as the reference implementation.
 
-To generate graphics, write a Node script using `@vercel/og` (satori) —
+To generate graphics, write a Node script using Takumi —
 do NOT hand-position elements in raw SVG:
 
 ```js
-const { ImageResponse } = await import('@vercel/og');
+import { Renderer } from '@takumi-rs/core';
+import { extractEmojis } from '@takumi-rs/helpers/emoji';
+import { fromJsx } from '@takumi-rs/helpers/jsx';
+
+const { node, css } = await fromJsx(element);
+const png = await new Renderer().render(extractEmojis(node, 'twemoji'), {
+  width,
+  height,
+  css,
+  fonts,
+});
 ```
 
 Key conventions:
 
-- **Layout**: flexbox via satori element trees (plain objects `{ type, props: { style, children } }`, no JSX needed)
+- **Layout**: flexbox via element trees (plain objects `{ type, props: { style, children } }`, no JSX needed)
 - **Fonts**: Montserrat (brand font, weights 500/800) + JetBrains Mono for discount codes; fetch from Google Fonts and cache in `.fonts/` (gitignored)
 - **Brand colors**: purple `#2b1932`, green `#bcd25f`, blue `#239eab`, card `#241329`
-- **Brand style**: reuse the "ticket" motif from `server/routes/discounts/opengraph-image.png.get.ts` (rotated card, gradient border, dashed perforation, code pill). Avoid fake cut-out notches — satori has no masking, they clash with gradient backgrounds
+- **Brand style**: reuse the "ticket" motif from `app/components/OgImage/Discounts.takumi.vue` (rotated card, gradient border, dashed perforation, code pill). Avoid fake cut-out notches, they clash with gradient backgrounds
 - **Formats**: LinkedIn/Facebook 1200×630, IG feed 1080×1080, IG story 1080×1920 (keep content within ~250px top / 280px bottom safe zone)
-- **Assets**: inline images as base64 data URIs (satori fetches remote `<img>` at render time)
+- **Assets**: inline images as base64 data URIs (remote `<img>` are fetched at render time)
 - Run: `node docs/social-media/<campaign>/generate-graphics.mjs`, output PNGs to `graphics/`
 
 ### Adding New Cities

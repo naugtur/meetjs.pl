@@ -22,15 +22,6 @@ useSiteMeta(() => ({
     siteName: 'meet.js',
     locale: 'en_US',
     type: 'website',
-    images: [
-      {
-        url: siteUrl('/discounts/opengraph-image.png'),
-        alt: 'Exclusive discounts for the meet.js community',
-        type: 'image/png',
-        width: 1200,
-        height: 630,
-      },
-    ],
   },
 }));
 
@@ -40,6 +31,21 @@ const filterActivePromos = (promos: Promo[]): Promo[] =>
 
 const activeSoftwareDiscounts = filterActivePromos(softwareDiscounts);
 const activeLearningDiscounts = filterActivePromos(learningDiscounts);
+
+defineOgImage(
+  'Discounts',
+  {
+    activeDeals:
+      filterActivePromos(eventsDiscounts).length +
+      activeSoftwareDiscounts.length +
+      activeLearningDiscounts.length,
+  },
+  {
+    width: 1200,
+    height: 630,
+    alt: 'Exclusive discounts for the meet.js community',
+  },
+);
 </script>
 
 <template>

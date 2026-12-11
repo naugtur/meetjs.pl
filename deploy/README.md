@@ -61,7 +61,9 @@ Robi to właściciel repozytorium, w zakładce **Settings**.
 
 4. Na końcu włącz wdrożenia: **Secrets and variables** → **Actions** → **Variables** → **New repository variable**, nazwa `DEPLOY_ENABLED`, wartość `true`. Usunięcie tej zmiennej wyłącza wdrożenia.
 
-Zmienne aplikacji (`EVENTS_API_URL`, `SPEAKERS_API_URL`, `SPEAKERS_API_TOKEN`, `DISCORD_SERVER_ID`, `SITE_URL`) nie trafiają do GitHuba. Są tylko w `.env` na serwerze, a po ich zmianie trzeba zrestartować aplikację w panelu.
+Zmienne aplikacji (`EVENTS_API_URL`, `SPEAKERS_API_URL`, `SPEAKERS_API_TOKEN`, `DISCORD_SERVER_ID`, `SITE_URL`, `NUXT_APP_SECRET`) nie trafiają do GitHuba. Są tylko w `.env` na serwerze, a po ich zmianie trzeba zrestartować aplikację w panelu.
+
+`NUXT_APP_SECRET` podpisuje adresy obrazków Open Graph. Bez niego nowa wersja się nie uruchomi. Wygeneruj go raz (`openssl rand -hex 32`) i dopisz do `.env` przed pierwszym wdrożeniem.
 
 ### 3. Ochrona `main`
 

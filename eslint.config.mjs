@@ -20,7 +20,6 @@ export default withNuxt(
       '.nuxt/**',
       '.output/**',
       '.data/**',
-      '.vercel/**',
       '.kilo/**',
       '.parity/**',
       'dist/**',

@@ -21,8 +21,6 @@ Website for meet.js community.
 
 Other commands: `pnpm build` + `pnpm preview` (production build), `pnpm lint`, `pnpm typecheck`, `pnpm test`.
 
-The site was migrated from Next.js to Nuxt; `scripts/parity/` holds the tools that compare two running versions of the site visually and functionally (see [`scripts/parity/README.md`](scripts/parity/README.md)).
-
 ## Security
 
 - For basic security all lifecycle scripts are disabled in .npmrc (also supported by pnpm) and in case the setting is not respected, `preinstall-always-fail` will error out to warn you.

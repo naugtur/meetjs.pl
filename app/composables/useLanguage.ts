@@ -1,4 +1,4 @@
-import { detectLanguageFromHeaders } from '@tolgee/web';
+import { detectLanguageFromHeaders } from '@tolgee/vue';
 
 export const LANGUAGES = ['en', 'pl'] as const;
 export type Language = (typeof LANGUAGES)[number];

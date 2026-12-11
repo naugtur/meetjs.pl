@@ -1,6 +1,7 @@
 import { useTranslate } from '@tolgee/vue';
 import { Award, Compass, MapPin, Rocket, Trophy } from 'lucide-vue-next';
 import type { BracketId } from '~~/src/types/passport';
+import { EVENTS_TIME_ZONE } from '~~/src/utils/eventUtils';
 
 // Presentation of the passport pages (former src/app/(pages)/passport/_presentation.tsx).
 
@@ -60,6 +61,7 @@ export const formatAchievedAt = (isoDate: string, language: string): string => {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
+    timeZone: EVENTS_TIME_ZONE,
   });
 };
 

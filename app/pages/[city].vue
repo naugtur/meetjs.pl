@@ -13,15 +13,9 @@ const page = computed(() => getCityPage(route.params.city) as CityPage);
 
 const cityMetadata = (city: CityPage): PageMetadata => {
   const canonical = siteUrl(`/${city.slug}`);
-  const { title, description, keywords, ogImageCity, twitter } = city.metadata;
+  const { title, description, keywords, twitter } = city.metadata;
   if (city.kind === 'placeholder') return { title, description, canonical };
 
-  const image = {
-    url: siteUrl(`/api/og?city=${ogImageCity}`),
-    width: 1200,
-    height: 630,
-    alt: `meet.js | JavaScript meetups in ${title.replace(/^meet\.js /, '')}`,
-  };
   return {
     title,
     description,
@@ -34,7 +28,6 @@ const cityMetadata = (city: CityPage): PageMetadata => {
       locale: 'en_US',
       url: canonical,
       siteName: 'meet.js',
-      images: [image],
     },
     ...(twitter
       ? {
@@ -43,7 +36,6 @@ const cityMetadata = (city: CityPage): PageMetadata => {
             site: '@meetjs',
             title: 'meet.js',
             description,
-            images: [image],
           },
         }
       : {}),
@@ -51,6 +43,19 @@ const cityMetadata = (city: CityPage): PageMetadata => {
 };
 
 useSiteMeta(() => cityMetadata(page.value));
+
+if (page.value.kind === 'full') {
+  const { title, ogImageCity } = page.value.metadata;
+  defineOgImage(
+    'City',
+    { city: ogImageCity ?? '' },
+    {
+      width: 1200,
+      height: 630,
+      alt: `meet.js | JavaScript meetups in ${title.replace(/^meet\.js /, '')}`,
+    },
+  );
+}
 </script>
 
 <template>
