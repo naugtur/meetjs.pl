@@ -1,5 +1,5 @@
-import type { EventType, EventTypeName } from '@/types/event';
-import { EventTypeEnum } from '@/types/event';
+import type { EventType, EventTypeName } from '../types/event';
+import { EventTypeEnum } from '../types/event';
 
 /**
  * Type-safe function to check if event is a conference
@@ -13,8 +13,75 @@ export const isConferenceEvent = (eventType: EventTypeName): boolean => {
   return conferenceTypes.includes(eventType);
 };
 
+/** Event dates and times are given in Polish time. */
+export const EVENTS_TIME_ZONE = 'Europe/Warsaw';
+
+const polishTimeFormat = new Intl.DateTimeFormat('en-US', {
+  timeZone: EVENTS_TIME_ZONE,
+  hourCycle: 'h23',
+  year: 'numeric',
+  month: 'numeric',
+  day: 'numeric',
+  hour: 'numeric',
+  minute: 'numeric',
+  second: 'numeric',
+});
+
+const getPolishTimeParts = (instant: Date | number) => {
+  const parts = new Map(
+    polishTimeFormat
+      .formatToParts(instant)
+      .map(({ type, value }) => [type, Number(value)]),
+  );
+  const get = (type: Intl.DateTimeFormatPartTypes) => parts.get(type) ?? 0;
+
+  return {
+    year: get('year'),
+    month: get('month') - 1, // 0-indexed, like in Date
+    day: get('day'),
+    hour: get('hour'),
+    minute: get('minute'),
+    second: get('second'),
+  };
+};
+
 /**
- * Parses a date string in DD.MM.YYYY format to a Date object
+ * Calendar day in Poland at the given instant, as midnight UTC of that day
+ * (comparable with parseEventDate)
+ */
+const getPolishDay = (instant: Date): Date => {
+  const { year, month, day } = getPolishTimeParts(instant);
+  return new Date(Date.UTC(year, month, day));
+};
+
+/**
+ * Checks if both instants fall on the same calendar day in Poland
+ */
+export const isSamePolishDay = (a: Date, b: Date): boolean =>
+  getPolishDay(a).getTime() === getPolishDay(b).getTime();
+
+/** Difference between Polish time and UTC at the given instant */
+const getPolishUtcOffsetMs = (instant: number): number => {
+  const { year, month, day, hour, minute, second } =
+    getPolishTimeParts(instant);
+  return Date.UTC(year, month, day, hour, minute, second) - instant;
+};
+
+/**
+ * Converts a wall-clock time in Poland to the instant it denotes
+ * @param day midnight UTC of the calendar day (see parseEventDate)
+ * @param minutes minutes since midnight
+ */
+const fromPolishTime = (day: Date, minutes: number): Date => {
+  const wallClock = day.getTime() + minutes * 60 * 1000;
+  // The second lookup corrects the offset around a DST change
+  const estimate = wallClock - getPolishUtcOffsetMs(wallClock);
+  return new Date(wallClock - getPolishUtcOffsetMs(estimate));
+};
+
+/**
+ * Parses a date string in DD.MM.YYYY format to midnight UTC of that day, so
+ * the result does not depend on the time zone of the server or browser
  */
 const parseEventDate = (dateStr: string): Date => {
   const [day, month, year] = dateStr.split('.').map(Number);
@@ -23,7 +90,7 @@ const parseEventDate = (dateStr: string): Date => {
     throw new Error(`Invalid date format: ${dateStr}`);
   }
 
-  return new Date(year, month - 1, day); // month is 0-indexed in Date constructor
+  return new Date(Date.UTC(year, month - 1, day)); // month is 0-indexed
 };
 
 /**
@@ -57,7 +124,7 @@ const DEFAULT_EVENT_DURATION_MS = 3 * 60 * 60 * 1000;
 
 /**
  * Parses an event's DD.MM.YYYY date and HH:MM (or HH:MM-HH:MM) time
- * into local start and end Date instances.
+ * (Polish time) into start and end Date instances.
  * Falls back to 3 hours after start when no valid end time is provided.
  * Returns null if the event date is invalid.
  */
@@ -68,23 +135,11 @@ export const getEventDateRange = (
     const baseDate = parseEventDate(event.date);
     const { start: startMinutes, end: endMinutes } = parseEventTime(event.time);
 
-    const start = new Date(
-      baseDate.getFullYear(),
-      baseDate.getMonth(),
-      baseDate.getDate(),
-      Math.floor(startMinutes / 60),
-      startMinutes % 60,
-    );
+    const start = fromPolishTime(baseDate, startMinutes);
 
     const end =
       endMinutes !== null && endMinutes > startMinutes
-        ? new Date(
-            baseDate.getFullYear(),
-            baseDate.getMonth(),
-            baseDate.getDate(),
-            Math.floor(endMinutes / 60),
-            endMinutes % 60,
-          )
+        ? fromPolishTime(baseDate, endMinutes)
         : new Date(start.getTime() + DEFAULT_EVENT_DURATION_MS);
 
     return { start, end };
@@ -135,12 +190,11 @@ export const sortEventsByDate = (
  * Then sorts them with in-progress events first, followed by upcoming events by date
  */
 export const filterUpcomingEvents = (events: EventType[]): EventType[] => {
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const today = getPolishDay(new Date());
 
   // Set max date to 6 months from now
-  const maxDate = new Date();
-  maxDate.setMonth(maxDate.getMonth() + 6);
+  const maxDate = new Date(today);
+  maxDate.setUTCMonth(maxDate.getUTCMonth() + 6);
 
   const filteredEvents = events.filter((event) => {
     try {
@@ -180,5 +234,8 @@ export const getEventWeekDay = (
   localization: Localization,
 ): string => {
   const eventDate = parseEventDate(event.date);
-  return eventDate.toLocaleDateString(localization, { weekday: 'long' });
+  return eventDate.toLocaleDateString(localization, {
+    weekday: 'long',
+    timeZone: 'UTC', // parseEventDate returns midnight UTC
+  });
 };

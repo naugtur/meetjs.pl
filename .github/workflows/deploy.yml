@@ -1,0 +1,64 @@
+# Builds `main` and installs it on the server. Setup: deploy/README.md
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+# One deployment at a time, in the order of merges
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  # The only job with access to the SSH key. It must not check out the
+  # repository or run anything from it: npm packages run in `build`.
+  deploy:
+    needs: build
+    # Set only after the environment is configured: GitHub creates a missing
+    # environment without any protection.
+    if: vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+
+      - name: Install on the server
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          for name in SSH_HOST SSH_USER SSH_PRIVATE_KEY SSH_KNOWN_HOSTS; do
+            if [ -z "${!name}" ]; then
+              echo "::error::The production environment has no secret $name"
+              exit 1
+            fi
+          done
+
+          umask 077
+          mkdir -p ~/.ssh
+          tr -d '\r' <<< "$SSH_PRIVATE_KEY" > ~/.ssh/deploy
+          tr -d '\r' <<< "$SSH_KNOWN_HOSTS" > ~/.ssh/deploy_known_hosts
+
+          # The key can only run deploy/deploy.sh (see authorized_keys)
+          ssh -p 222 -i ~/.ssh/deploy \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/deploy_known_hosts" \
+            -o ConnectTimeout=20 \
+            -o ServerAliveInterval=15 \
+            "$SSH_USER@$SSH_HOST" "deploy $GITHUB_SHA" < meetjs.tar.gz

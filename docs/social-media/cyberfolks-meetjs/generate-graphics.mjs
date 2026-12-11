@@ -1,17 +1,17 @@
 /**
  * cyber_Folks × meet.js — promo graphics generator.
  *
- * Uses @vercel/og (satori) bundled with Next.js: proper flexbox layout
- * + the site's brand font (Montserrat), matching the /discounts OG style.
+ * Uses Takumi, the renderer of the site's OG images: proper flexbox layout +
+ * the site's brand font (Montserrat), matching the /discounts OG style.
  *
  * Run: node docs/social-media/cyberfolks-meetjs/generate-graphics.mjs
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-
-const { ImageResponse } =
-  await import('next/dist/compiled/@vercel/og/index.node.js');
+import { Renderer } from '@takumi-rs/core';
+import { extractEmojis } from '@takumi-rs/helpers/emoji';
+import { fromJsx } from '@takumi-rs/helpers/jsx';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '../../..');
@@ -76,7 +76,7 @@ const fonts = [
 ];
 
 /* --------------------------------- helpers --------------------------------- */
-/** Build a satori element (plain object tree — no JSX needed). */
+/** Build an element (plain object tree — no JSX needed). */
 const h = (type, style = {}, ...children) => ({
   type,
   props: {
@@ -206,9 +206,18 @@ const page = (w, h_, style, ...children) =>
     ...children,
   );
 
+const renderer = new Renderer();
+
 async function render(name, element, width, height) {
-  const res = new ImageResponse(element, { width, height, fonts });
-  writeFileSync(join(outDir, name), Buffer.from(await res.arrayBuffer()));
+  const { node, css } = await fromJsx(element);
+  const png = await renderer.render(extractEmojis(node, 'twemoji'), {
+    width,
+    height,
+    css,
+    fonts,
+    format: 'png',
+  });
+  writeFileSync(join(outDir, name), png);
   console.log(`✓ ${name}`);
 }
 

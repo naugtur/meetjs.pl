@@ -1,0 +1,55 @@
+# Checks and builds the site. Runs code from pull requests (also from forks), so
+# it must never get secrets: keep `pull_request`, not `pull_request_target`.
+name: CI
+
+on:
+  pull_request:
+  # Called by deploy.yml, which also needs the built site
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Lint, test and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
+      NUXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      # pnpm in the version from package.json (packageManager)
+      - run: corepack enable pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+
+      - run: pnpm build
+        env:
+          # Public; canonical and Open Graph URLs get it at build time
+          SITE_URL: https://meetjs.pl
+
+      - name: Pack the site
+        if: github.event_name != 'pull_request'
+        run: tar -czf meetjs.tar.gz -C .output server public nitro.json
+
+      # Artifacts of a public repository are public
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name != 'pull_request'
+        with:
+          name: site
+          path: meetjs.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
