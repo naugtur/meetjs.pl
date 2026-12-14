@@ -10,20 +10,22 @@ import type { SpeakerType } from '~~/src/types/speaker';
  * `additional: false` only Crossweb events, as in the homepage carousel.
  */
 export const useUpcomingEvents = ({ additional = true } = {}) =>
-  useFetch<EventType[]>('/api/events', {
+  useFetch('/api/events', {
     key: additional ? 'events-upcoming' : 'events-upcoming-crossweb',
     query: additional
       ? { when: 'upcoming' }
       : { when: 'upcoming', additional: '0' },
-    default: () => [],
+    transform: (res): EventType[] => res.events,
+    default: (): EventType[] => [],
   });
 
 /** Past Crossweb events, newest first. */
 export const usePastEvents = () =>
-  useFetch<EventType[]>('/api/events', {
+  useFetch('/api/events', {
     key: 'events-past',
     query: { when: 'past' },
-    default: () => [],
+    transform: (res): EventType[] => res.events,
+    default: (): EventType[] => [],
   });
 
 export const useSpeakers = () =>
