@@ -18,6 +18,32 @@ export interface CommunityItem {
 
 export const COMMUNITY_PARTICIPATION: CommunityItem[] = [
   {
+    id: 'cityai-london-2027',
+    title: 'CityAI London 2027',
+    description:
+      'CityAI London comes to Kensington Town Hall on 21–23 April 2027 — hands-on workshops, a free community meetup, and a full day of talks on JavaScript, TypeScript, and building AI applications with speakers including Rachel-Lee Nabors, Daniel Roe, and Sara Vieira.',
+    url: 'https://london.cityjsconf.org/?utm_source=meetjs&utm_medium=community_partner&utm_campaign=cityai-london-2027',
+    type: 'collaboration',
+    status: 'upcoming',
+    startDate: '2027-04-21',
+    endDate: '2027-04-23',
+    organization: 'CityJS',
+    impact:
+      'Community partnership — exclusive meet.js discount code (meetjs) and cross-promotion across meetjs.pl, Discord, newsletter, and social media.',
+    ctaText: 'Get tickets (code: meetjs)',
+    featured: true,
+    image: '/partners/cityjs.jpg',
+    tags: [
+      'JavaScript',
+      'TypeScript',
+      'AI',
+      'Conference',
+      'London',
+      'Workshops',
+      'Community Partnership',
+    ],
+  },
+  {
     id: 'oh-my-hack-2026',
     title: 'Oh My Hack 2026',
     description:
