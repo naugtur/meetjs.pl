@@ -2,6 +2,26 @@ import type { Promo } from '../types/promo';
 
 export const eventsDiscounts: Promo[] = [
   {
+    id: 'warsaw-it-days-2027',
+    name: 'Warsaw IT Days 2027',
+    message:
+      'Early Birds pricing (up to 60% off) with code MEET27EB until Dec 31!',
+    cta: '👉 Get Early Birds Price',
+    ticketLink:
+      'https://warszawskiedniinformatyki.pl/?utm_source=meetjs&utm_medium=community_partner&utm_campaign=warsaw-it-days-2027',
+    eventLink:
+      'https://warszawskiedniinformatyki.pl/?utm_source=meetjs&utm_medium=community_partner&utm_campaign=warsaw-it-days-2027',
+    expiresAt: '2026-12-31T23:59:59+01:00',
+    description:
+      "Warsaw IT Days 2027 — 18th edition of Poland's iconic IT & Data Science event gathering 10,000+ participants! April 1 (Online) and April 2 (ORLEN Narodowy, Warsaw). Features 300+ practical talks based on production cases across Trends & New Tech, Cybersecurity, Data & AI, Software Dev, Business Analysis, Project Management, and IT Career — plus the IT Expo, Women in IT Days, and immediate access to last year's edition recordings. Free Student tickets available for students under 26 from partner universities (limited). Use code MEET27EB by Dec 31, 2026 to restore 1st-tier Early Birds pricing (up to 60% off) — reserve now and get 30 days to decide and pay!",
+    gradient: 'bg-gradient-to-r from-indigo-600 via-purple-500 to-pink-600',
+    icon: '💻',
+    emojiRight: '🇵🇱',
+    country: 'Poland',
+    city: 'Warsaw',
+    discountCode: 'MEET27EB',
+  },
+  {
     id: 'oh-my-hack-2026',
     name: 'Oh My Hack 2026',
     message: '10% off individual tickets with code MEETJS10!',
