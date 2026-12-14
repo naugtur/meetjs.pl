@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { eventsDiscounts } from './events-discounts';
 import { learningDiscounts } from './learning-discounts';
 import { recommendedResources } from './recommended';

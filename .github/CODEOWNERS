@@ -1,0 +1,3 @@
+# Changes that decide what runs on the server need the owner's approval
+/.github/ @naugtur
+/deploy/ @naugtur
