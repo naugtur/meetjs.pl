@@ -78,9 +78,9 @@ export const partnerships: Partnership[] = [
     name: 'Devoxx Poland 2027',
     website: 'https://devoxx.pl/',
     description:
-      'Jedna z największych konferencji dla developerów w Polsce — czerwiec 2027 w Krakowie (ICE Kraków). Choć wywodzi się z ekosystemu Java/JVM, obejmuje również ścieżki webowe, architekturę i AI. meet.js jest partnerem medialnym wydarzenia.',
+      'Jedna z największych konferencji dla developerów w Polsce — 16–18 czerwca 2027 w Krakowie (ICE Kraków). Choć wywodzi się z ekosystemu Java/JVM, obejmuje również ścieżki webowe, architekturę i AI. meet.js jest partnerem medialnym wydarzenia.',
     details: [
-      'Czerwiec 2027, ICE Kraków Congress Centre, Kraków',
+      '16–18 czerwca 2027, ICE Kraków Congress Centre, Kraków',
       'Ścieżki obejmujące m.in. technologie webowe, architekturę oprogramowania, cloud i AI',
       'Wzajemna wymiana logo na stronach internetowych oraz promocja w newsletterach, na Discordzie i w social mediach',
     ],
