@@ -2,6 +2,26 @@ import type { Promo } from '../types/promo';
 
 export const eventsDiscounts: Promo[] = [
   {
+    id: 'cityai-london-2027',
+    name: 'CityAI London 2027',
+    message: 'Community discount with code meetjs!',
+    cta: '👉 Get Discount',
+    ticketLink:
+      'https://ti.to/cityjsconf-london/cityjslondon2027/discount/meetjs?utm_source=meetjs&utm_medium=community_partner&utm_campaign=cityai-london-2027',
+    eventLink:
+      'https://london.cityjsconf.org/?utm_source=meetjs&utm_medium=community_partner&utm_campaign=cityai-london-2027',
+    expiresAt: '2027-04-23T23:59:59+01:00',
+    description:
+      'CityAI London is coming to Kensington Town Hall on 21–23 April 2027! Join fellow developers for hands-on workshops, a free community meetup, and a full day of talks on JavaScript, TypeScript, and building AI applications — featuring Rachel-Lee Nabors, Daniel Roe, Sara Vieira, and more. Use community code meetjs for a discount on your ticket!',
+    gradient: 'bg-gradient-to-r from-blue via-purple to-green',
+    icon: '🚀',
+    image: '/partners/cityjs.jpg',
+    emojiRight: '🇬🇧',
+    country: 'United Kingdom',
+    city: 'London',
+    discountCode: 'meetjs',
+  },
+  {
     id: 'warsaw-it-days-2027',
     name: 'Warsaw IT Days 2027',
     message:
