@@ -79,6 +79,7 @@ export default defineNuxtConfig({
     speakersApiToken: '',
     public: {
       siteUrl: process.env.SITE_URL ?? '',
+      webmcpOriginTrialToken: process.env.WEBMCP_ORIGIN_TRIAL_TOKEN ?? '',
       // Tolgee in-context editing is development-only; production renders
       // the bundled messages/*.json, so the key never reaches production.
       tolgeeApiKey:

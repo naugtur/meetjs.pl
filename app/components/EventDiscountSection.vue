@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { createTextToolResult } from '~~/src/lib/webmcp';
 import type { Promo } from '~~/src/types/promo';
 
 const props = defineProps<{ promos: Promo[] }>();
@@ -35,6 +36,70 @@ const filteredPromos = computed(() =>
           promo.country && selectedCountries.value.includes(promo.country),
       ),
 );
+
+useWebMCPTool<{ countries?: string[] }>({
+  name: 'filter_event_discounts',
+  title: 'Filter Event Discounts by Country',
+  description:
+    'Filter the visible conference and event discounts on /discounts by country names, or pass an empty array to clear filters. Returns the matching active discounts.',
+  inputSchema: computed(() => ({
+    type: 'object' as const,
+    properties: {
+      countries: {
+        type: 'array' as const,
+        description:
+          'List of country names to filter by (e.g., ["Poland", "Germany"]). Pass an empty array to show all countries.',
+        items: {
+          type: 'string' as const,
+          ...(availableCountries.value.length > 0
+            ? { enum: availableCountries.value }
+            : {}),
+        },
+      },
+    },
+    additionalProperties: false,
+  })),
+  annotations: {
+    readOnlyHint: false,
+    idempotentHint: true,
+  },
+  enabled: computed(() => visiblePromos.value.length > 0),
+  execute: ({ countries = [] }) => {
+    const requested = Array.isArray(countries)
+      ? countries.map((country) => country.trim().toLowerCase())
+      : [];
+
+    const matchedCountries = availableCountries.value.filter((country) =>
+      requested.includes(country.toLowerCase()),
+    );
+
+    selectedCountries.value = matchedCountries;
+
+    const resultPromos =
+      matchedCountries.length === 0
+        ? visiblePromos.value
+        : visiblePromos.value.filter(
+            (promo) =>
+              promo.country && matchedCountries.includes(promo.country),
+          );
+
+    return createTextToolResult({
+      selectedCountries: matchedCountries,
+      availableCountries: availableCountries.value,
+      count: resultPromos.length,
+      discounts: resultPromos.map((promo) => ({
+        id: promo.id,
+        name: promo.name,
+        message: promo.message,
+        city: promo.city ?? null,
+        country: promo.country ?? null,
+        discountCode: promo.discountCode ?? null,
+        ticketLink: promo.ticketLink,
+        expiresAt: promo.expiresAt,
+      })),
+    });
+  },
+});
 
 const toggleCountry = (country: string) => {
   selectedCountries.value = selectedCountries.value.includes(country)

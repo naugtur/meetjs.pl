@@ -4,11 +4,19 @@
  */
 export const useRootHead = () => {
   const language = useLanguage();
-  const siteUrl = useRuntimeConfig().public.siteUrl;
+  const { siteUrl, webmcpOriginTrialToken } = useRuntimeConfig().public;
 
   useHead({
     htmlAttrs: { lang: language, class: 'scroll-smooth' },
     meta: [
+      ...(webmcpOriginTrialToken
+        ? [
+            {
+              'http-equiv': 'origin-trial',
+              content: webmcpOriginTrialToken,
+            },
+          ]
+        : []),
       { name: 'application-name', content: 'meet.js' },
       { name: 'author', content: 'meet.js community' },
       { name: 'creator', content: 'meet.js' },
