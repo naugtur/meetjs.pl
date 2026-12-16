@@ -70,6 +70,7 @@ pnpm screenshots:generate  # Puppeteer: capture thumbnails of src/content/mediaI
 - **Vitest 5** + `@nuxt/test-utils` + Testing Library (Vue) + happy-dom + `fast-check` (property-based tests)
 - **@nuxt/image** (`<AppImage>`), **@nuxt/fonts** (Montserrat), **unplugin-icons** (Font Awesome), `lucide-vue-next`
 - **nuxt-og-image** with the **Takumi** renderer (`@takumi-rs/core`, native) for OG images
+- **Vercel** Web Analytics (`@vercel/analytics/nuxt`) & Speed Insights (`@vercel/speed-insights/nuxt`)
 - Other: `embla-carousel-vue` (+ autoplay), `reka-ui`, `date-fns`, `class-variance-authority`, `clsx`, `tailwind-merge`
 
 ### Project Structure
@@ -89,7 +90,7 @@ app/                            # Nuxt app (srcDir)
 ├── composables/                # useSiteMeta, useRootHead, useLanguage/useLocale, useMenuLinks,
 │                               #   useSiteData (API fetches), useRenderNow, useCopyToClipboard, …
 ├── plugins/                    # tolgee.ts (i18n), scroll-behavior.client.ts
-├── utils/                      # cn(), cva variants, image widths, JSON-LD helpers, confetti engine
+├── utils/                      # analytics.ts, cn(), cva variants, image widths, JSON-LD helpers, confetti engine
 ├── types/                      # Ambient types (geolocation element)
 └── assets/css/main.css         # Tailwind layers + shadcn CSS variables + font fallback
 server/                         # Nitro
@@ -303,6 +304,7 @@ Files in `public/` are served from the site root (e.g. `/llms.txt`, `/og-image.p
 
 ### Client-side Services and Embeds
 
+- **Vercel Web Analytics** (`@vercel/analytics/nuxt` in `nuxt.config.ts`; custom event `click_discord_invite` via `trackClientEvent` in `app/utils/analytics.ts`) and **Vercel Speed Insights** (`@vercel/speed-insights/nuxt`).
 - **YouTube** iframes (`youtube.com/embed/…`): `/videos`, `/jsnation-award`, `/js-hero-2026`.
 - **LinkedIn** post iframe: `/warszawa`.
 - **Browser Geolocation** (`<geolocation>` element with `navigator.geolocation` fallback) in `NearestCity.vue`; the nearest city is computed locally from `CITIES[].geo` + `UNMAPPED_CITY_PAGES` (no geocoding API). `geolocation` (like `search`) is registered as a custom element in `nuxt.config.ts`.

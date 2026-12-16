@@ -40,6 +40,10 @@ export default defineNuxtConfig({
     '@nuxt/fonts',
     '@nuxt/eslint',
     'nuxt-og-image',
+    // Skip external script injection during Vitest runs (happy-dom)
+    ...(process.env.VITEST
+      ? []
+      : ['@vercel/analytics/nuxt', '@vercel/speed-insights/nuxt']),
   ],
 
   devtools: { enabled: true },
