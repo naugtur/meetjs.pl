@@ -1,7 +1,12 @@
 import { renderSuspended } from '@nuxt/test-utils/runtime';
 import { cleanup, fireEvent, screen } from '@testing-library/vue';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { SpeakerType } from '~~/src/types/speaker';
+import type {
+  ModelContext,
+  WebMCPToolDescriptor,
+  WebMCPToolResult,
+} from '~~/src/types/webmcp';
 import SpeakersDirectory from './SpeakersDirectory.vue';
 
 const speakers: SpeakerType[] = [
@@ -112,5 +117,69 @@ describe('SpeakersDirectory', () => {
     expect(
       screen.getByText(/^No speakers match "nonexistent"\./),
     ).toBeInTheDocument();
+  });
+
+  it('exposes declarative WebMCP form attributes, responds to agent submit, and registers imperative get_speakers tool', async () => {
+    const registeredTools = new Map<string, WebMCPToolDescriptor>();
+    Object.defineProperty(document, 'modelContext', {
+      value: {
+        registerTool: (descriptor) => {
+          registeredTools.set(
+            descriptor.name,
+            descriptor as WebMCPToolDescriptor,
+          );
+        },
+      } satisfies ModelContext,
+      configurable: true,
+    });
+
+    try {
+      const { container } = await renderDirectory();
+
+      const form = container.querySelector<HTMLFormElement>(
+        'form[toolname="search_speakers"]',
+      );
+      expect(form).not.toBeNull();
+      expect(form).toHaveAttribute('tooldescription');
+      expect(form).toHaveAttribute('toolautosubmit');
+
+      const searchInput = screen.getByLabelText(/^Search speakers/);
+      expect(searchInput).toHaveAttribute('toolparamdescription');
+
+      const getSpeakersTool = registeredTools.get('get_speakers');
+      expect(getSpeakersTool).toBeDefined();
+
+      const result = (await getSpeakersTool!.execute({
+        query: 'lukasik',
+        sort: 'name_asc',
+      })) as WebMCPToolResult;
+      const parsed = JSON.parse(result.content[0]!.text);
+      expect(parsed.totalMatches).toBe(1);
+      expect(parsed.speakers[0].name).toBe('Anna Łukasik');
+
+      await fireEvent.update(searchInput, 'romanski');
+      const respondWith = vi.fn();
+      const submitEvent = new Event('submit', {
+        bubbles: true,
+        cancelable: true,
+      }) as SubmitEvent;
+      Object.defineProperties(submitEvent, {
+        agentInvoked: { value: true },
+        respondWith: { value: respondWith },
+      });
+      await fireEvent(form!, submitEvent);
+
+      expect(respondWith).toHaveBeenCalledTimes(1);
+      const response = (await respondWith.mock
+        .calls[0]![0]) as WebMCPToolResult;
+      const submitParsed = JSON.parse(response.content[0]!.text);
+      expect(submitParsed.totalMatches).toBe(1);
+      expect(submitParsed.speakers[0].name).toBe('Adrian Romański');
+    } finally {
+      Object.defineProperty(document, 'modelContext', {
+        value: undefined,
+        configurable: true,
+      });
+    }
   });
 });

@@ -6,4 +6,5 @@ useRootHead();
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
+  <WebMCPTools />
 </template>

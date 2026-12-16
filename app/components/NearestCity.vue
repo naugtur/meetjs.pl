@@ -1,51 +1,11 @@
 <script setup lang="ts">
 import { useTranslate } from '@tolgee/vue';
 import { ChevronDown, Info, MapPin } from 'lucide-vue-next';
-import { CITIES, UNMAPPED_CITY_PAGES } from '~~/src/content/cities';
-
-interface GeoCity {
-  name: string;
-  href: string;
-  lat: number;
-  lng: number;
-}
-
-const GEO_CITIES: GeoCity[] = [
-  ...CITIES.flatMap((city) =>
-    city.geo
-      ? [
-          {
-            name: city.name,
-            href: city.href,
-            lat: city.geo.lat,
-            lng: city.geo.lng,
-          },
-        ]
-      : [],
-  ),
-  ...UNMAPPED_CITY_PAGES,
-];
-
-const toRadians = (deg: number) => (deg * Math.PI) / 180;
-
-const distanceKm = (lat1: number, lng1: number, lat2: number, lng2: number) => {
-  const dLat = toRadians(lat2 - lat1);
-  const dLng = toRadians(lng2 - lng1);
-  const a =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(toRadians(lat1)) *
-      Math.cos(toRadians(lat2)) *
-      Math.sin(dLng / 2) ** 2;
-  return 6371 * 2 * Math.asin(Math.sqrt(a));
-};
-
-const findNearest = (lat: number, lng: number) =>
-  GEO_CITIES.reduce((best, candidate) =>
-    distanceKm(lat, lng, candidate.lat, candidate.lng) <
-    distanceKm(lat, lng, best.lat, best.lng)
-      ? candidate
-      : best,
-  );
+import {
+  distanceKm,
+  findNearestCity,
+  type GeoCity,
+} from '~~/src/utils/cityGeo';
 
 type LocateState = 'idle' | 'locating' | 'done' | 'error';
 
@@ -57,7 +17,7 @@ const state = ref<LocateState>('idle');
 const nearest = ref<{ city: GeoCity; km: number } | null>(null);
 
 const handleCoords = (lat: number, lng: number) => {
-  const city = findNearest(lat, lng);
+  const city = findNearestCity(lat, lng);
   nearest.value = { city, km: distanceKm(lat, lng, city.lat, city.lng) };
   state.value = 'done';
 };
