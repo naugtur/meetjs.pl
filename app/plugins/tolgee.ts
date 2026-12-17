@@ -28,6 +28,7 @@ export default defineNuxtPlugin({
           ? config.public.tolgeeApiKey || undefined
           : undefined,
         apiUrl: config.public.tolgeeApiUrl || undefined,
+        projectId: config.public.tolgeeProjectId || undefined,
         availableLanguages: [...LANGUAGES],
         fallbackLanguage: DEFAULT_LANGUAGE,
         staticData: {

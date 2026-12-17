@@ -6,6 +6,7 @@ import { CITIES } from '~~/src/content/cities';
 import { instagramLinksData } from '~~/src/content/socialLinks';
 
 const { t } = useTranslate();
+const communityUrl = useTolgeeCommunityUrl();
 const footerMenuLinks = useFooterMenuLinks();
 const year = new Date().getFullYear();
 </script>
@@ -108,11 +109,27 @@ const year = new Date().getFullYear();
         </nav>
       </div>
 
-      <!-- Copyright -->
-      <div class="mt-12 border-t border-white/10 pt-8">
-        <p class="text-center">
+      <!-- Copyright & community translation -->
+      <div
+        class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row"
+      >
+        <p class="text-center sm:text-left">
           © {{ year }} meet.js. {{ t('footer.copyright') }}
         </p>
+        <a
+          :href="communityUrl"
+          target="_blank"
+          rel="noopener"
+          class="transition-opacity hover:opacity-90"
+        >
+          <img
+            src="/translate-with-tolgee.svg"
+            alt="Translate with Tolgee"
+            width="182"
+            height="28"
+            loading="lazy"
+          />
+        </a>
       </div>
     </div>
   </footer>

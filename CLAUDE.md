@@ -129,13 +129,13 @@ Code in `src/` uses relative imports and no framework APIs. `app/` and `server/`
 
 ### Internationalization with Tolgee
 
-- `app/plugins/tolgee.ts` creates the Tolgee instance (`@tolgee/vue`, `FormatSimple`, `DevTools`, static data from `messages/*.json`) on the server per request and once on the client; `enableSSR` keeps server and client markup identical (in-context-editing markers are only added after `onNuxtReady`, i.e. after hydration).
+- `app/plugins/tolgee.ts` creates the Tolgee instance (`@tolgee/vue`, `FormatSimple`, `DevTools`, static data from `messages/*.json`, `apiUrl`, `projectId`) on the server per request and once on the client; `enableSSR` keeps server and client markup identical (in-context-editing markers are only added after `onNuxtReady`, i.e. after hydration).
 - **Components**: `const { t } = useTranslate()` from `@tolgee/vue`; in templates `{{ t('key') }}`, in script code `t.value('key')` (e.g. inside `useSiteMeta(() => ({ … }))` getters, so metadata follows language changes).
 - **Language resolution** (`app/composables/useLanguage.ts`): `NEXT_LOCALE` cookie → `Accept-Language` header (first entry, like Tolgee's detector) → `en`, resolved on the server and hydrated via `useState('language')`. URLs have no locale prefix — both languages are served from the same URLs. The cookie name is kept from the Next.js site.
 - **Switching**: `LanguageSwitcher.vue` writes the cookie and updates the language state; Tolgee switches without a page reload.
 - **Translation keys**: namespaced by section (e.g. `navigation.menu_items.speakers`, `events_page.meta_title`). Keep keys static (`t('a.b')`), so `tolgee:sync` can extract them.
 - **Static data**: `messages/en.json`, `messages/pl.json` (always bundled; see External Integrations → Tolgee)
-- **In-context editing**: hold Alt + click on text (development with a Tolgee API key)
+- **In-context editing**: hold Alt + click on text (development with a Tolgee API key, or on production via the Tolgee Tools browser extension using `tolgeeApiUrl` + `tolgeeProjectId` for Community Translation in Context)
 - City pages and several campaign pages contain hardcoded English copy (see the Copy column in Routes).
 
 ### SEO & Head
@@ -170,21 +170,22 @@ Expired promos (past `expiresAt`) are filtered out at render time — `getActive
 
 ### Environment Variables
 
-| Variable                     | Required      | Read in                                                | Purpose                                                |
-| ---------------------------- | ------------- | ------------------------------------------------------ | ------------------------------------------------------ |
-| `EVENTS_API_URL`             | yes (URL)     | `server/utils/env.ts` (runtime)                        | Crossweb events API (locally: `/api/mocked/crossweb`)  |
-| `SITE_URL`                   | yes (URL)     | `server/utils/env.ts` + `runtimeConfig.public` (build) | Canonical URLs, sitemap/robots, OG images              |
-| `DISCORD_SERVER_ID`          | yes           | `server/utils/env.ts` (runtime)                        | Discord widget                                         |
-| `SPEAKERS_API_URL`           | no (URL)      | `server/utils/env.ts` (runtime)                        | Crossweb speakers API                                  |
-| `SPEAKERS_API_TOKEN`         | no            | `server/utils/env.ts` (runtime)                        | Basic auth token for the speakers API                  |
-| `NUXT_APP_SECRET`            | in production | `server/utils/env.ts` (runtime)                        | Signs OG image URLs (32+ characters)                   |
-| `NEXT_PUBLIC_TOLGEE_API_KEY` | no            | `nuxt.config.ts` (build, development only)             | Tolgee API key (live translations, in-context editing) |
-| `NEXT_PUBLIC_TOLGEE_API_URL` | no            | `nuxt.config.ts` (build)                               | Tolgee API URL                                         |
-| `TOLGEE_API_KEY`             | no            | Tolgee CLI only (CI)                                   | Locally use `pnpm tolgee login` instead                |
+| Variable                        | Required      | Read in                                                   | Purpose                                                |
+| ------------------------------- | ------------- | --------------------------------------------------------- | ------------------------------------------------------ |
+| `EVENTS_API_URL`                | yes (URL)     | `server/utils/env.ts` (runtime)                           | Crossweb events API (locally: `/api/mocked/crossweb`)  |
+| `SITE_URL`                      | yes (URL)     | `server/utils/env.ts` + `runtimeConfig.public` (build)    | Canonical URLs, sitemap/robots, OG images              |
+| `DISCORD_SERVER_ID`             | yes           | `server/utils/env.ts` (runtime)                           | Discord widget                                         |
+| `SPEAKERS_API_URL`              | no (URL)      | `server/utils/env.ts` (runtime)                           | Crossweb speakers API                                  |
+| `SPEAKERS_API_TOKEN`            | no            | `server/utils/env.ts` (runtime)                           | Basic auth token for the speakers API                  |
+| `NUXT_APP_SECRET`               | in production | `server/utils/env.ts` (runtime)                           | Signs OG image URLs (32+ characters)                   |
+| `NEXT_PUBLIC_TOLGEE_API_KEY`    | no            | `nuxt.config.ts` (build, development only)                | Tolgee API key (live translations, in-context editing) |
+| `NEXT_PUBLIC_TOLGEE_API_URL`    | no            | `nuxt.config.ts` (build, default `https://app.tolgee.io`) | Tolgee API URL (dev + community in-context extension)  |
+| `NEXT_PUBLIC_TOLGEE_PROJECT_ID` | no            | `nuxt.config.ts` (build, default `20172`)                 | Tolgee project ID (community in-context extension)     |
+| `TOLGEE_API_KEY`                | no            | Tolgee CLI only (CI)                                      | Locally use `pnpm tolgee login` instead                |
 
 - `server/plugins/env.ts` validates the server variables with Zod at startup (fails fast, like `@t3-oss/env-nextjs` did). The names are those of the Next.js site; `NUXT_*` runtime config variables (`NUXT_EVENTS_API_URL`, …) work as a fallback.
 - `SITE_URL` is also read at build time as the default of `runtimeConfig.public.siteUrl` (`useSiteUrl()`, canonical and OG URLs), so set it for the build too (or `NUXT_PUBLIC_SITE_URL` at runtime).
-- The Tolgee API key is only used by `nuxt dev`; production builds never include it.
+- The Tolgee API key is only used by `nuxt dev`; production builds never include it, while `tolgeeApiUrl` and `tolgeeProjectId` are public so contributors can sign in via the Tolgee Tools extension.
 - `NODE_ENV !== 'production'` (`src/utils/isDevelopment.ts`) enables the mock fallbacks for events and speakers.
 
 ### Styling Approach
@@ -298,8 +299,8 @@ Files in `public/` are served from the site root (e.g. `/llms.txt`, `/og-image.p
 
 ### Tolgee (i18n service)
 
-- `app/plugins/tolgee.ts` configures `@tolgee/vue` with `NEXT_PUBLIC_TOLGEE_API_URL` (https://app.tolgee.io) and, in development only, `NEXT_PUBLIC_TOLGEE_API_KEY`; `FormatSimple`, `DevTools`, and `staticData` from `messages/{en,pl}.json`.
-- With an API key in development, translations load live from Tolgee and in-context editing works. Production renders the bundled `messages/*.json`.
+- `app/plugins/tolgee.ts` configures `@tolgee/vue` with `NEXT_PUBLIC_TOLGEE_API_URL` (default `https://app.tolgee.io`), `NEXT_PUBLIC_TOLGEE_PROJECT_ID` (default `20172`), and, in development only, `NEXT_PUBLIC_TOLGEE_API_KEY`; `FormatSimple`, `DevTools`, and `staticData` from `messages/{en,pl}.json`.
+- With an API key in development, translations load live from Tolgee and in-context editing works. Production renders the bundled `messages/*.json` and exposes `apiUrl` + `projectId` (no `apiKey`) so Community Translation in Context works via the Tolgee Tools browser extension.
 - CLI (`.tolgeerc`): project `20172`, format `JSON_TOLGEE`, keys extracted from `./app/**/*.{vue,ts}`, push `en` only, pull into `./messages`.
 
 ### Client-side Services and Embeds
