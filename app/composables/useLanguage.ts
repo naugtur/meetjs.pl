@@ -42,3 +42,11 @@ export const useLocale = () => {
   const language = useLanguage();
   return computed(() => (language.value === 'pl' ? 'pl-PL' : 'en-US'));
 };
+
+/** Public Tolgee community translation page URL for this project. */
+export const useTolgeeCommunityUrl = () => {
+  const { tolgeeApiUrl, tolgeeProjectId } = useRuntimeConfig().public;
+  const baseUrl = (tolgeeApiUrl || 'https://app.tolgee.io').replace(/\/$/, '');
+  const projectId = tolgeeProjectId || 20172;
+  return `${baseUrl}/projects/${projectId}/community`;
+};

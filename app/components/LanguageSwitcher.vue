@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { useTranslate } from '@tolgee/vue';
 import { DropdownMenuRoot, DropdownMenuTrigger } from 'reka-ui';
+import IconArrowUpRightFromSquare from '~icons/fa6-solid/arrow-up-right-from-square';
 import IconChevronDown from '~icons/fa6-solid/chevron-down';
 import IconGlobe from '~icons/fa6-solid/globe';
 
@@ -8,6 +10,8 @@ const props = withDefaults(
   { variant: 'desktop', class: '' },
 );
 
+const { t } = useTranslate();
+const communityUrl = useTolgeeCommunityUrl();
 const language = useLanguage();
 const languageCookie = useLanguageCookie();
 
@@ -66,6 +70,15 @@ const getLanguageFlag = (lang: string) => {
       <span class="mr-2">{{ getLanguageFlag(lang) }}</span>
       {{ getLanguageLabel(lang) }}
     </button>
+    <a
+      :href="communityUrl"
+      target="_blank"
+      rel="noopener"
+      class="mt-1 flex items-center justify-between border-t border-gray-200 px-3 pt-3 text-sm font-medium text-gray-700 transition-colors hover:text-purple dark:border-gray-700 dark:text-gray-300 dark:hover:text-white"
+    >
+      <span>{{ t('navigation.help_translate') }}</span>
+      <IconArrowUpRightFromSquare class="h-3 w-3 shrink-0" aria-hidden="true" />
+    </a>
   </div>
 
   <DropdownMenuRoot v-else>
@@ -78,7 +91,7 @@ const getLanguageFlag = (lang: string) => {
       {{ language.toUpperCase() }}
       <IconChevronDown class="ml-1 h-4 w-4" aria-hidden="true" />
     </DropdownMenuTrigger>
-    <UiDropdownMenuContent align="end" class="w-40">
+    <UiDropdownMenuContent align="end" class="w-48">
       <UiDropdownMenuItem
         v-for="lang in LANGUAGES"
         :key="lang"
@@ -89,6 +102,21 @@ const getLanguageFlag = (lang: string) => {
       >
         <span class="mr-2">{{ getLanguageFlag(lang) }}</span>
         {{ getLanguageLabel(lang) }}
+      </UiDropdownMenuItem>
+      <UiDropdownMenuSeparator />
+      <UiDropdownMenuItem as-child>
+        <a
+          :href="communityUrl"
+          target="_blank"
+          rel="noopener"
+          class="flex cursor-pointer items-center justify-between text-xs text-muted-foreground"
+        >
+          <span>{{ t('navigation.help_translate') }}</span>
+          <IconArrowUpRightFromSquare
+            class="h-3 w-3 shrink-0"
+            aria-hidden="true"
+          />
+        </a>
       </UiDropdownMenuItem>
     </UiDropdownMenuContent>
   </DropdownMenuRoot>

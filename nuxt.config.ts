@@ -83,13 +83,18 @@ export default defineNuxtConfig({
     speakersApiToken: '',
     public: {
       siteUrl: process.env.SITE_URL ?? '',
-      // Tolgee in-context editing is development-only; production renders
-      // the bundled messages/*.json, so the key never reaches production.
+      // Tolgee API key is development-only; production renders the bundled
+      // messages/*.json, so the key never reaches production. `tolgeeApiUrl`
+      // and `tolgeeProjectId` are public so the Tolgee Tools browser
+      // extension can enable Community Translation in Context on production.
       tolgeeApiKey:
         process.env.NODE_ENV === 'production'
           ? ''
           : (process.env.NEXT_PUBLIC_TOLGEE_API_KEY ?? ''),
-      tolgeeApiUrl: process.env.NEXT_PUBLIC_TOLGEE_API_URL ?? '',
+      tolgeeApiUrl:
+        process.env.NEXT_PUBLIC_TOLGEE_API_URL || 'https://app.tolgee.io',
+      tolgeeProjectId:
+        Number(process.env.NEXT_PUBLIC_TOLGEE_PROJECT_ID) || 20172,
     },
   },
 

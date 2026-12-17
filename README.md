@@ -2,6 +2,8 @@
 
 Website for meet.js community.
 
+[![Translate with Tolgee](https://docs.tolgee.io/img/badges/translate-with-tolgee.svg)](https://app.tolgee.io/projects/20172/community)
+
 ## Stack
 
 - [Nuxt 4.6](https://nuxt.com/docs) with [Vue 3.5](https://vuejs.org/guide/introduction.html)
@@ -336,13 +338,15 @@ Translation keys are organized by sections:
 }
 ```
 
-### In-Context Translation
+### In-Context & Community Translation
 
-With Tolgee's in-context translation feature (works in development when `NEXT_PUBLIC_TOLGEE_API_KEY` is set):
+Anyone can help translate the website on the [Tolgee Community Project](https://app.tolgee.io/projects/20172/community) page or directly on [`https://meetjs.pl`](https://meetjs.pl) via [Community Translation in Context](https://docs.tolgee.io/translate-with-tolgee):
 
-1. **Hold Alt** and **click on any translated text** to edit it directly
-2. Changes are saved to your Tolgee project automatically
-3. Perfect for content managers and translators
+1. Install the **Tolgee Tools** browser extension (Chrome or Firefox)
+2. Open the site, click the extension icon, and choose **Connect to Tolgee** (signing in with your own Tolgee account — no project API key needed)
+3. **Hold Alt** (or **Option** on Mac) and **click any translated text** to suggest a better translation
+
+In local development (when `NEXT_PUBLIC_TOLGEE_API_KEY` is set), changes are saved directly to your Tolgee project.
 
 ### Testing Translations
 
