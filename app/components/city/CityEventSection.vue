@@ -17,6 +17,7 @@ const cityEvents = computed(() =>
     <h2 class="text-2xl font-bold">
       {{ t('events.upcoming_in_city') }} {{ city }}
     </h2>
+    <EventsFeedLinks :city="city" />
     <EventsList v-if="cityEvents.length > 0" :events-list="cityEvents" />
     <p v-else>{{ t('events.no_events', { city }) }}</p>
   </section>
