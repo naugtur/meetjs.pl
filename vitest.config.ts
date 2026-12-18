@@ -5,6 +5,7 @@ import { defaultExclude, defineConfig } from 'vitest/config';
 const rootDir = fileURLToPath(new URL('.', import.meta.url)).replace(/\/$/, '');
 const exclude = [
   ...defaultExclude,
+  '.e2e/**',
   '.kilo/**',
   '.nuxt/**',
   '.output/**',
