@@ -18,6 +18,59 @@ export interface CommunityItem {
 
 export const COMMUNITY_PARTICIPATION: CommunityItem[] = [
   {
+    id: 'ai-engineering-amsterdam-2027',
+    title: 'AI Engineering Amsterdam 2027',
+    description:
+      "Europe's largest AI-native event for engineers and tech leaders by GitNation — May 20, 2027 in Amsterdam (De Kromhouthal) & online. 80+ sessions on what's next in AI-powered software development and what already works in production, with Kent C. Dodds, Anna J McDougall, Vladimir Novick, Cole Medin, Dünya Kırkalı, Sajal Rustagi, and more.",
+    url: 'https://aiengineeringamsterdam.com/?utm_source=meetjs&utm_medium=community_partner&utm_campaign=ai-engineering-amsterdam-2027',
+    type: 'collaboration',
+    status: 'upcoming',
+    startDate: '2027-05-20',
+    endDate: '2027-05-24',
+    organization: 'GitNation',
+    impact:
+      'Media & community partnership — meet.js logo featured on the conference website, community raffle ticket, and MEETJS discount code active starting January 18, 2027.',
+    ctaText: 'Learn more & get tickets',
+    featured: true,
+    image: '/discounts/ai-engineering-amsterdam-2027.png',
+    tags: [
+      'AI',
+      'AI Engineering',
+      'Conference',
+      'Amsterdam',
+      'Hybrid',
+      'GitNation',
+      'Community Partnership',
+    ],
+  },
+  {
+    id: 'react-summit-2027',
+    title: 'React Summit 2027 (+ JSNation)',
+    description:
+      'The biggest React conference worldwide returns to Amsterdam (De Kromhouthal) & online on May 21 & 25, 2027 — co-located on the same day with JSNation 2027 so attendees get access to both events. Full-stack & AI-era agenda with the TanStack creator & maintainer, engineers from Vercel & GitHub, and 60+ speakers, plus boat tours and the WebDev party.',
+    url: 'https://reactsummit.com/?utm_source=meetjs&utm_medium=community_partner&utm_campaign=react-summit-2027',
+    type: 'collaboration',
+    status: 'upcoming',
+    startDate: '2027-05-21',
+    endDate: '2027-05-25',
+    organization: 'GitNation',
+    impact:
+      'Media & community partnership — meet.js logo featured on the conference website, community raffle ticket, and MEETJS discount code active starting January 18, 2027.',
+    ctaText: 'Learn more & get tickets',
+    featured: true,
+    image: '/discounts/RS_Logo_Vertical_Color.png',
+    tags: [
+      'React',
+      'JavaScript',
+      'JSNation',
+      'Conference',
+      'Amsterdam',
+      'Hybrid',
+      'GitNation',
+      'Community Partnership',
+    ],
+  },
+  {
     id: 'cityai-london-2027',
     title: 'CityAI London 2027',
     description:

@@ -40,6 +40,76 @@ export interface Partnership {
 
 export const partnerships: Partnership[] = [
   {
+    name: 'AI Engineering Amsterdam 2027',
+    website: 'https://aiengineeringamsterdam.com/',
+    description:
+      "Europe's largest AI-native event for engineers and tech leaders by GitNation — 80+ sessions on what's next in AI-powered software development and what already works in production.",
+    details: [
+      'Hybrid format: May 20, 2027 in-person at De Kromhouthal, Amsterdam & online',
+      '80+ sessions covering production AI engineering, developer tools, agents, and workflows',
+      'Speakers include Kent C. Dodds (EpicAI), Anna J McDougall (HashiCorp / IBM), Vladimir Novick (Evos), Cole Medin (Dynamous), Dünya Kırkalı (Booking), and Sajal Rustagi (Meta)',
+      'meet.js logo featured on aiengineeringamsterdam.com and community raffle ticket',
+      'Community discount code MEETJS activates on January 18, 2027 (after the Early Bird period)',
+    ],
+    goals: [
+      'Sharing practical, production-tested approaches to AI-powered software development',
+      'Connecting meet.js community members with the European AI engineering ecosystem',
+      'Cross-promotion across meetjs.pl, Discord, newsletter, and social media',
+    ],
+    location: 'Amsterdam, Netherlands & Online',
+    contact: 'https://aiengineeringamsterdam.com/',
+    icon: {
+      type: 'image',
+      src: '/discounts/ai-engineering-amsterdam-2027.png',
+      alt: 'AI Engineering Amsterdam',
+      width: 32,
+      height: 32,
+    },
+    gradient: 'from-violet-700 to-fuchsia-600',
+    specialOffer: {
+      title: 'Community Code MEETJS (active from Jan 18)',
+      description:
+        'Early Bird pricing is open now; community code MEETJS activates on January 18, 2027',
+      link: 'https://aiengineeringamsterdam.com/?utm_source=meetjs&utm_medium=community_partner&utm_campaign=ai-engineering-amsterdam-2027',
+      linkText: 'Visit Website',
+    },
+  },
+  {
+    name: 'React Summit 2027 (+ JSNation)',
+    website: 'https://reactsummit.com/',
+    description:
+      'The biggest React conference worldwide returns to Amsterdam & online on May 21 & 25, 2027 — co-located on the same day with JSNation 2027 so attendees get access to both events.',
+    details: [
+      'Hybrid format: May 21, 2027 in-person at De Kromhouthal, Amsterdam & May 25 online',
+      'Co-located with JSNation 2027 on the same day — attendees get access to both conferences',
+      'Full-stack & AI-era agenda with the TanStack creator & maintainer, engineers from Vercel & GitHub, and 60+ speakers',
+      'Boat tours, the biggest web dev party, and spring vibes in Amsterdam',
+      'Community discount code MEETJS activates on January 18, 2027 (after the Early Bird period)',
+    ],
+    goals: [
+      'Connecting meet.js members with the global React and JavaScript community',
+      'Showcasing full-stack, React, and AI-era web development practices',
+      'Cross-promotion across meetjs.pl, Discord, newsletter, and social media',
+    ],
+    location: 'Amsterdam, Netherlands & Online',
+    contact: 'https://reactsummit.com/',
+    icon: {
+      type: 'image',
+      src: '/discounts/RS_Logo_Vertical_Color.png',
+      alt: 'React Summit',
+      width: 32,
+      height: 32,
+    },
+    gradient: 'from-blue-600 to-cyan-500',
+    specialOffer: {
+      title: 'Community Code MEETJS (active from Jan 18)',
+      description:
+        'Early Bird pricing is open now; community code MEETJS activates on January 18, 2027',
+      link: 'https://reactsummit.com/?utm_source=meetjs&utm_medium=community_partner&utm_campaign=react-summit-2027',
+      linkText: 'Visit Website',
+    },
+  },
+  {
     name: 'Oh My Hack 2026',
     website: 'https://omhconf.pl/',
     description:

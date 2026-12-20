@@ -2,6 +2,46 @@ import type { Promo } from '../types/promo';
 
 export const eventsDiscounts: Promo[] = [
   {
+    id: 'ai-engineering-amsterdam-2027',
+    name: 'AI Engineering Amsterdam 2027',
+    message: 'Early Bird open now — code MEETJS active from Jan 18!',
+    cta: '👉 Get Tickets',
+    ticketLink:
+      'https://aiengineeringamsterdam.com/?utm_source=meetjs&utm_medium=community_partner&utm_campaign=ai-engineering-amsterdam-2027#tickets',
+    eventLink:
+      'https://aiengineeringamsterdam.com/?utm_source=meetjs&utm_medium=community_partner&utm_campaign=ai-engineering-amsterdam-2027',
+    expiresAt: '2027-05-24T23:59:59+02:00',
+    description:
+      "AI Engineering Amsterdam 2027 — Europe's largest AI-native event for engineers and tech leaders, taking place May 20, 2027 in Amsterdam (De Kromhouthal) & online! 80+ sessions on what's next in AI-powered software development and what already works in production, with speakers including Kent C. Dodds (EpicAI), Anna J McDougall (HashiCorp / IBM), Vladimir Novick (Evos), Cole Medin (Dynamous), Dünya Kırkalı (Booking), and Sajal Rustagi (Meta). Early Bird pricing is live now — the MEETJS community discount code activates on January 18, 2027!",
+    gradient: 'bg-gradient-to-r from-violet-700 via-purple-600 to-fuchsia-600',
+    icon: '🤖',
+    image: '/discounts/ai-engineering-amsterdam-2027.png',
+    emojiRight: '🇳🇱',
+    country: 'Netherlands',
+    city: 'Amsterdam',
+    discountCode: 'MEETJS',
+  },
+  {
+    id: 'react-summit-2027',
+    name: 'React Summit 2027 (+ JSNation)',
+    message: 'Early Bird open now — code MEETJS active from Jan 18!',
+    cta: '👉 Get Tickets',
+    ticketLink:
+      'https://reactsummit.com/?utm_source=meetjs&utm_medium=community_partner&utm_campaign=react-summit-2027#tickets',
+    eventLink:
+      'https://reactsummit.com/?utm_source=meetjs&utm_medium=community_partner&utm_campaign=react-summit-2027',
+    expiresAt: '2027-05-25T23:59:59+02:00',
+    description:
+      'React Summit 2027 — the biggest React conference worldwide returns to Amsterdam (De Kromhouthal) & online on May 21 & 25, 2027, co-located on the same day with JSNation 2027 (attendees get access to both events!). Full-stack & AI-era agenda featuring the TanStack creator & maintainer, engineers from Vercel & GitHub, and 60+ speakers, plus boat tours and the WebDev party. Early Bird pricing is live now — the MEETJS community discount code activates on January 18, 2027!',
+    gradient: 'bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-500',
+    icon: '⚛️',
+    image: '/discounts/RS_Logo_Vertical_Color.png',
+    emojiRight: '🇳🇱',
+    country: 'Netherlands',
+    city: 'Amsterdam',
+    discountCode: 'MEETJS',
+  },
+  {
     id: 'cityai-london-2027',
     name: 'CityAI London 2027',
     message: 'Community discount with code meetjs!',
