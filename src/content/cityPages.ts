@@ -97,7 +97,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: 'bialystok',
     metadata: fullMetadata('Białystok', 'Białystok'),
     bannerName: 'Białystok',
-    cover: '/city/bialystok/cover.jpg',
+    cover: '/city/bialystok/cover.webp',
     eventsCity: 'Białystok',
     faq: [
       {
@@ -126,23 +126,23 @@ export const CITY_PAGES: CityPage[] = [
       people: [
         {
           name: 'Kasia Paszko',
-          image: '/city/bialystok/organizers/katarzyna.jpeg',
+          image: '/city/bialystok/organizers/katarzyna.webp',
           linkedin: 'https://www.linkedin.com/in/katarzyna-paszko/',
         },
         {
           name: 'Kacper Lewko',
-          image: '/city/bialystok/organizers/kacper.jpeg',
+          image: '/city/bialystok/organizers/kacper.webp',
           linkedin: 'https://pl.linkedin.com/in/kacper-lewko-66a165273',
         },
         {
           name: 'Krzysztof Kondracikowski',
-          image: '/city/bialystok/organizers/krzysztof.jpeg',
+          image: '/city/bialystok/organizers/krzysztof.webp',
           linkedin:
             'https://www.linkedin.com/in/krzysztof-kondracikowski-87a3491b3/',
         },
         {
           name: 'Mateusz Butkiewicz',
-          image: '/city/bialystok/organizers/mateusz.jpeg',
+          image: '/city/bialystok/organizers/mateusz.webp',
           linkedin: 'https://www.linkedin.com/in/mat-btk/',
         },
       ],
@@ -154,7 +154,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: 'bielsko-biala',
     metadata: fullMetadata('Bielsko-Biała', 'bielsko-biala', false),
     bannerName: 'Bielsko-Biała',
-    cover: '/city/bielsko-biala/cover.jpeg',
+    cover: '/city/bielsko-biala/cover.webp',
     eventsCity: 'Bielsko-Biała',
     localGroups: ['https://www.meetup.com/meet-js-bielsko-biala/'],
     faq: [
@@ -187,19 +187,19 @@ export const CITY_PAGES: CityPage[] = [
       people: [
         {
           name: 'Dariusz Wylon',
-          image: '/city/bielsko-biala/organizers/dariusz.jpeg',
+          image: '/city/bielsko-biala/organizers/dariusz.webp',
           email: 'd.wylon@selleo.com',
           linkedin: 'https://www.linkedin.com/in/dariuszwylon/',
         },
         {
           name: 'Dawid Poślinski',
-          image: '/city/bielsko-biala/organizers/dawid.jpeg',
+          image: '/city/bielsko-biala/organizers/dawid.webp',
           email: 'd.poslinski@selleo.com',
           linkedin: 'https://www.linkedin.com/in/dawid-poslinski/',
         },
         {
           name: 'Maria Nowicka-Pawlik',
-          image: '/city/bielsko-biala/organizers/maria.jpeg',
+          image: '/city/bielsko-biala/organizers/maria.webp',
           email: 'm.nowickapawlik@selleo.com',
           linkedin: 'https://www.linkedin.com/in/maria-nowicka-pawlik/',
         },
@@ -212,7 +212,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: 'gdansk',
     metadata: fullMetadata('Gdańsk', 'Gdansk'),
     bannerName: 'Gdańsk',
-    cover: '/city/gdansk/cover.png',
+    cover: '/city/gdansk/cover.webp',
     eventsCity: 'Gdańsk',
     localGroups: [],
     faq: [
@@ -263,13 +263,13 @@ export const CITY_PAGES: CityPage[] = [
       people: [
         {
           name: 'Mateusz Wojczal',
-          image: '/city/gdansk/organizers/mateusz.jpeg',
+          image: '/city/gdansk/organizers/mateusz.webp',
           linkedin: 'https://www.linkedin.com/in/mateusz-wojczal/',
           gitHub: 'https://github.com/mateuszwojczal',
         },
         {
           name: 'Michał Michalczuk',
-          image: '/city/gdansk/organizers/michal.jpeg',
+          image: '/city/gdansk/organizers/michal.webp',
           linkedin: 'https://www.linkedin.com/in/michalczukm/',
           gitHub: 'https://github.com/michalczukm',
           email: 'michal@michalczukm.xyz',
@@ -323,7 +323,7 @@ export const CITY_PAGES: CityPage[] = [
       people: [
         {
           name: 'Sebastian Mysakowski',
-          image: '/city/katowice/organizers/sebastian.jpeg',
+          image: '/city/katowice/organizers/sebastian.webp',
           linkedin: 'https://www.linkedin.com/in/smysakowski/',
         },
       ],
@@ -334,7 +334,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: 'krakow',
     metadata: fullMetadata('Krakow', 'Krakow'),
     bannerName: 'Kraków',
-    cover: '/city/krakow/cover.jpg',
+    cover: '/city/krakow/cover.webp',
     eventsCity: 'Kraków',
     localGroups: ['https://www.meetup.com/krakowjs/'],
     faq: [
@@ -370,7 +370,7 @@ export const CITY_PAGES: CityPage[] = [
       people: [
         {
           name: 'Andrzej Fricze',
-          image: '/city/krakow/organizers/andrzej.png',
+          image: '/city/krakow/organizers/andrzej.webp',
           email: 'andrzej.fricze@gmail.com',
           linkedin: 'https://www.linkedin.com/in/andrzej-fricze/',
           gitHub: 'https://github.com/fricze',
@@ -384,7 +384,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: 'lodz',
     metadata: fullMetadata('Łódź', 'Lodz'),
     bannerName: 'Łódź',
-    cover: '/city/lodz/cover.jpg',
+    cover: '/city/lodz/cover.webp',
     eventsCity: 'Łódź',
     localGroups: ['https://luma.com/user/meetjs'],
     faq: [
@@ -422,12 +422,12 @@ export const CITY_PAGES: CityPage[] = [
       people: [
         {
           name: 'Krzysztof Krawiec',
-          image: '/city/lodz/organizers/krzysztof.jpeg',
+          image: '/city/lodz/organizers/krzysztof.webp',
           linkedin: 'https://www.linkedin.com/in/kkrawiec/',
         },
         {
           name: 'Michał Hadrysiak',
-          image: '/city/lodz/organizers/hans.jpg',
+          image: '/city/lodz/organizers/hans.webp',
           linkedin: 'https://www.linkedin.com/in/michal-hadrysiak/',
           gitHub: 'https://github.com/onlyhans-dev',
         },
@@ -491,12 +491,12 @@ export const CITY_PAGES: CityPage[] = [
       people: [
         {
           name: 'Patryk Omiotek',
-          image: '/city/lublin/organizers/patryk.jpeg',
+          image: '/city/lublin/organizers/patryk.webp',
           linkedin: 'https://www.linkedin.com/in/patrykomiotek/',
         },
         {
           name: 'Sebastian Mysakowski',
-          image: '/city/lublin/organizers/sebastian.jpeg',
+          image: '/city/lublin/organizers/sebastian.webp',
           linkedin: 'https://www.linkedin.com/in/smysakowski/',
         },
       ],
@@ -553,22 +553,22 @@ export const CITY_PAGES: CityPage[] = [
       people: [
         {
           name: 'Agnieszka Konefał',
-          image: '/city/poznan/organizers/agnieszka.jpg',
+          image: '/city/poznan/organizers/agnieszka.webp',
           linkedin: 'https://www.linkedin.com/in/agnieszka-konefał-9a731bb2',
         },
         {
           name: 'Sebastian Pożoga',
-          image: '/city/poznan/organizers/sebastian.jpeg',
+          image: '/city/poznan/organizers/sebastian.webp',
           linkedin: 'https://www.linkedin.com/in/sebastianpozoga/',
         },
         {
           name: 'Marcin Owczarzak',
           linkedin: 'https://www.linkedin.com/in/marcinowczarzak/',
-          image: '/city/poznan/organizers/marcin.jpeg',
+          image: '/city/poznan/organizers/marcin.webp',
         },
         {
           name: 'Olaf Krawczyk',
-          image: '/city/poznan/organizers/olaf.jpeg',
+          image: '/city/poznan/organizers/olaf.webp',
           linkedin: 'https://www.linkedin.com/in/olaf-krawczyk/',
         },
       ],
@@ -580,7 +580,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: 'warszawa',
     metadata: fullMetadata('Warsaw', 'Warsaw'),
     bannerName: 'Warsaw',
-    cover: '/city/warszawa/cover.jpg',
+    cover: '/city/warszawa/cover.webp',
     eventsCity: 'Warszawa',
     localGroups: [
       'https://www.meetup.com/meet-js-warsaw/',
@@ -643,7 +643,7 @@ export const CITY_PAGES: CityPage[] = [
       people: [
         {
           name: 'Zbyszek Tenerowicz',
-          image: '/city/warszawa/organizers/zbyszek.jpeg',
+          image: '/city/warszawa/organizers/zbyszek.webp',
           email: 'naugtur@gmail.com',
           linkedin:
             'https://www.linkedin.com/in/zbigniew-tenerowicz-288175165/',
@@ -651,14 +651,14 @@ export const CITY_PAGES: CityPage[] = [
         },
         {
           name: 'Kamil Dzieniszewski',
-          image: '/city/warszawa/organizers/kamil.jpeg',
+          image: '/city/warszawa/organizers/kamil.webp',
           email: 'kamil.dzieniszewski@gmail.com',
           linkedin: 'https://www.linkedin.com/in/dzieniszewski/',
           gitHub: 'https://github.com/dzienisz',
         },
         {
           name: 'Wojtek Jeremi Połowniak',
-          image: '/city/warszawa/organizers/wojciech.jpeg',
+          image: '/city/warszawa/organizers/wojciech.webp',
           email: 'wojciech.polowniak@gmail.com',
           linkedin: 'https://www.linkedin.com/in/wojciech-po%C5%82owniak/',
           gitHub: 'https://github.com/Worie',
@@ -672,7 +672,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: 'wroclaw',
     metadata: fullMetadata('Wrocław', 'Wrocław'),
     bannerName: 'Wrocław',
-    cover: '/city/wroclaw/cover.jpeg',
+    cover: '/city/wroclaw/cover.webp',
     eventsCity: 'Wrocław',
     localGroups: [
       'https://www.meetup.com/meet-js-wroclaw/',
@@ -718,24 +718,24 @@ export const CITY_PAGES: CityPage[] = [
       people: [
         {
           name: 'Cezary Dynak',
-          image: '/city/wroclaw/organizers/cezary.png',
+          image: '/city/wroclaw/organizers/cezary.webp',
           linkedin: 'https://www.linkedin.com/in/cdynak/',
         },
         {
           name: 'Aleksandra Pawlus',
-          image: '/city/wroclaw/organizers/aleksandra.jpeg',
+          image: '/city/wroclaw/organizers/aleksandra.webp',
           linkedin: 'https://www.linkedin.com/in/aleksandrapawlus/',
         },
         {
           name: 'Stanisław Synowiec',
-          image: '/city/wroclaw/organizers/stanislaw.png',
+          image: '/city/wroclaw/organizers/stanislaw.webp',
           email: 'meetjs@ssynowiec.dev',
           linkedin: 'https://www.linkedin.com/in/ssynowiecpl/',
           gitHub: 'https://github.com/ssynowiec',
         },
         {
           name: 'Michał Korczak',
-          image: '/city/wroclaw/organizers/michal.png',
+          image: '/city/wroclaw/organizers/michal.webp',
           linkedin: 'https://www.linkedin.com/in/michal-korczak/',
           gitHub: 'https://github.com/Omikorin',
         },

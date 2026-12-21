@@ -1,5 +1,4 @@
 import Icons from 'unplugin-icons/nuxt';
-import { IMAGE_WIDTHS } from './app/utils/images';
 
 const REDIRECTS: Record<string, string> = {
   '/facebook': 'https://www.facebook.com/meetjspl',
@@ -36,7 +35,6 @@ export default defineNuxtConfig({
         },
       },
     ],
-    '@nuxt/image',
     '@nuxt/fonts',
     '@nuxt/eslint',
     'nuxt-og-image',
@@ -121,43 +119,6 @@ export default defineNuxtConfig({
     strict: true,
     // jest-dom matchers for the component tests in app/
     tsConfig: { include: ['../src/setupTests.ts'] },
-  },
-
-  image: {
-    quality: 75,
-    format: ['webp'],
-    screens: Object.fromEntries(
-      IMAGE_WIDTHS.map((width) => [`w${width}`, width]),
-    ),
-    domains: [
-      'avatars.githubusercontent.com',
-      'media.licdn.com',
-      'futureconf.tech',
-      'piccalil.li',
-      'aiminers.pl',
-      'ng-poland.pl',
-      'js-poland.pl',
-      'ai-poland.pl',
-      'assets.devographics.com',
-      'conf.react.dev',
-      'survey.stateofreactnative.com',
-      'nextjs.org',
-      'github.githubassets.com',
-      'www.uczmnie.pl',
-      'cdn.prod.website-files.com',
-      'adventofcode.com',
-      'crossweb.pl',
-      'dzienprogramisty.pl',
-      'thehacksummit.com',
-    ],
-    ipx: {
-      // Rotate photos by their EXIF orientation (e.g. public/IMG_0093.JPG on
-      // /14-birthday)
-      sharpOptions: { autoOrient: true },
-      // 31 days: images rarely change and IPX has no cache of its own, so
-      // every request that browsers do not cache resizes the image again
-      maxAge: 2_678_400,
-    },
   },
 
   fonts: {
