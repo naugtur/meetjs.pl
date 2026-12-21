@@ -64,7 +64,6 @@
   },
   "dependencies": {
     "@nuxt/fonts": "1.0.1",
-    "@nuxt/image": "2.1.0",
     "@takumi-rs/core": "^2.22.1",
     "@tolgee/vue": "7.3.0",
     "@vercel/analytics": "^2.0.1",
