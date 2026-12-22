@@ -68,7 +68,7 @@ pnpm screenshots:generate  # Puppeteer: capture thumbnails of src/content/mediaI
 - **Tolgee 7** (`@tolgee/vue`) for i18n (English & Polish)
 - **Zod 4** for runtime validation of env and external API responses (passport types are Zod schemas too, used for typing only)
 - **Vitest 5** + `@nuxt/test-utils` + Testing Library (Vue) + happy-dom + `fast-check` (property-based tests)
-- **@nuxt/fonts** (Montserrat), **unplugin-icons** (Font Awesome), `lucide-vue-next`
+- **@nuxt/image** (`<AppImage>`), **@nuxt/fonts** (Montserrat), **unplugin-icons** (Font Awesome), `lucide-vue-next`
 - **nuxt-og-image** with the **Takumi** renderer (`@takumi-rs/core`, native) for OG images
 - **Vercel** Web Analytics (`@vercel/analytics/nuxt`) & Speed Insights (`@vercel/speed-insights/nuxt`)
 - Other: `embla-carousel-vue` (+ autoplay), `reka-ui`, `date-fns`, `class-variance-authority`, `clsx`, `tailwind-merge`
@@ -198,8 +198,10 @@ Expired promos (past `expiresAt`) are filtered out at render time — `getActive
 
 ### Images
 
-- `<AppImage>` (`app/components/AppImage.vue`) is a lightweight `<img>` wrapper preserving the `next/image`-compatible prop API (`fill`, `priority` preload, lazy loading, async decoding). Images are served directly without runtime image optimization (no `@nuxt/image` / Vercel Image Optimization).
-- Optimize static raster assets in `public/` before committing (e.g. WebP/compressed JPEG with EXIF orientation baked in).
+- `<AppImage>` (`app/components/AppImage.vue`) replaces `next/image` with the same props and markup (srcset widths, `fill`, `priority`, lazy loading, SVGs unoptimized); URLs come from `@nuxt/image`: on Vercel `/_vercel/image`, cached by Vercel for 31 days (`image.vercel.minimumCacheTTL`, WebP-only); elsewhere IPX, cached by browsers for 31 days (`image.ipx.maxAge`), not on the server.
+- Remote images must be listed in `image.domains` in `nuxt.config.ts`.
+- IPX rotates photos by their EXIF orientation (`image.ipx.sharpOptions.autoOrient`).
+- Optimize static raster assets in `public/` before committing (e.g. WebP/compressed JPEG with EXIF orientation baked in) — especially CSS background images like city covers that bypass `<AppImage>`.
 
 ### CI & Deployment
 
@@ -308,7 +310,7 @@ Files in `public/` are served from the site root (e.g. `/llms.txt`, `/og-image.p
 - **YouTube** iframes (`youtube.com/embed/…`): `/videos`, `/jsnation-award`, `/js-hero-2026`.
 - **LinkedIn** post iframe: `/warszawa`.
 - **Browser Geolocation** (`<geolocation>` element with `navigator.geolocation` fallback) in `NearestCity.vue`; the nearest city is computed locally from `CITIES[].geo` + `UNMAPPED_CITY_PAGES` (no geocoding API). `geolocation` (like `search`) is registered as a custom element in `nuxt.config.ts`.
-- **Remote images** are rendered directly via `<AppImage>` / `<img>` (Crossweb, GitHub avatars, LinkedIn media, partner/conference sites).
+- **Remote images** via `<AppImage>` must match `image.domains` in `nuxt.config.ts` (Crossweb, GitHub avatars, LinkedIn media, partner/conference sites).
 - **Google Fonts**: Montserrat via `@nuxt/fonts` (downloaded at build time and self-hosted).
 - **JSON-LD** structured data: Organization schema in `useRootHead()` and an ItemList on `/30-years-of-javascript`.
 
