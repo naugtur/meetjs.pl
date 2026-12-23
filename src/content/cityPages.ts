@@ -559,6 +559,7 @@ export const CITY_PAGES: CityPage[] = [
         {
           name: 'Sebastian Pożoga',
           image: '/city/poznan/organizers/sebastian.jpeg',
+          linkedin: 'https://www.linkedin.com/in/sebastianpozoga/',
         },
         {
           name: 'Marcin Owczarzak',
