@@ -18,6 +18,32 @@ export interface CommunityItem {
 
 export const COMMUNITY_PARTICIPATION: CommunityItem[] = [
   {
+    id: 'ai-miners-8-2027',
+    title: 'AI Miners #8',
+    description:
+      '8. edycja AI Miners w Katowicach — 13 stycznia 2027 (start 17:00) w Rawa.Ink. Spotkanie dla developerów, inżynierów, liderów technologicznych i osób z biznesu wdrażających AI na co dzień. Na scenie: Ola Nadaszkiewicz (AI w strategii firmy), Kuba Masztalski (AI w sprzedaży i marketingu B2B), Paweł Lipowczan / 200IQ LABS (agenci AI w pracy biurowej) oraz fireside chat Krzysztofa Tutaka i Tomasza Bartla (Vigil Guard) o budowaniu produktów z AI. Po prelekcjach pizza, networking i after party.',
+    url: 'https://aiminers.pl/?utm_source=meetjs&utm_medium=community_partner&utm_campaign=ai-miners-8-2027',
+    type: 'collaboration',
+    status: 'upcoming',
+    startDate: '2027-01-13',
+    endDate: '2027-01-13',
+    organization: 'AI Miners',
+    impact:
+      'Partnerstwo społecznościowe — 10% zniżki na bilety dla społeczności meet.js (naliczanej automatycznie z linku do 13 stycznia, godz. 17:30) oraz wzajemna promocja wydarzenia.',
+    ctaText: 'Szczegóły i bilety',
+    featured: true,
+    image: '/partners/ai-miners.png',
+    tags: [
+      'AI',
+      'Meetup',
+      'Katowice',
+      'Agents',
+      'Business',
+      'Networking',
+      'Community Partnership',
+    ],
+  },
+  {
     id: 'ai-engineering-amsterdam-2027',
     title: 'AI Engineering Amsterdam 2027',
     description:

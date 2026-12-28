@@ -2,6 +2,25 @@ import type { Promo } from '../types/promo';
 
 export const eventsDiscounts: Promo[] = [
   {
+    id: 'ai-miners-8-2027',
+    name: 'AI Miners #8',
+    message: '10% off — discount applied automatically via link!',
+    cta: '👉 Get 10% Off',
+    ticketLink:
+      'https://go.aiminers.pl/meetjs10?utm_source=meetjs&utm_medium=community_partner&utm_campaign=ai-miners-8-2027',
+    eventLink:
+      'https://aiminers.pl/?utm_source=meetjs&utm_medium=community_partner&utm_campaign=ai-miners-8-2027',
+    expiresAt: '2027-01-13T17:30:00+01:00',
+    description:
+      '8. edycja AI Miners w Katowicach (13 stycznia 2027, Rawa.Ink, start 17:00) — spotkanie praktyków AI, developerów, inżynierów, liderów technologicznych i biznesu. W programie: Ola Nadaszkiewicz (AI w strategii firmy), Kuba Masztalski (AI w planowaniu sprzedaży i marketingu B2B), Paweł Lipowczan z 200IQ LABS (praca biurowa z agentami AI) oraz fireside chat Krzysztofa Tutaka i Tomasza Bartla (Vigil Guard) o budowaniu produktów z wykorzystaniem AI. Po prelekcjach pizza, networking i after party. Use the link for an automatic 10% off your ticket (valid until Jan 13, 17:30)!',
+    gradient: 'bg-gradient-to-r from-orange-500 via-red-500 to-purple-600',
+    icon: '⛏️',
+    image: '/partners/ai-miners.png',
+    emojiRight: '🇵🇱',
+    country: 'Poland',
+    city: 'Katowice',
+  },
+  {
     id: 'ai-engineering-amsterdam-2027',
     name: 'AI Engineering Amsterdam 2027',
     message: 'Early Bird open now — code MEETJS active from Jan 18!',
