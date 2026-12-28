@@ -40,6 +40,40 @@ export interface Partnership {
 
 export const partnerships: Partnership[] = [
   {
+    name: 'AI Miners #8',
+    website: 'https://aiminers.pl/',
+    description:
+      '8. edycja AI Miners w Katowicach (13 stycznia 2027, Rawa.Ink) — spotkanie praktyków AI, developerów, inżynierów, liderów technologicznych i przedstawicieli biznesu wdrażających sztuczną inteligencję w firmach. meet.js jest partnerem społecznościowym wydarzenia.',
+    details: [
+      '13 stycznia 2027 (środa), start 17:00 (drzwi od 16:30), Rawa.Ink, Katowice',
+      'Trzy prelekcje i fireside chat (wszystkie po polsku): Ola Nadaszkiewicz (AI w strategii firmy), Kuba Masztalski (AI w planowaniu sprzedaży i marketingu B2B), Paweł Lipowczan / 200IQ LABS (agenci AI w pracy biurowej) oraz rozmowa Krzysztofa Tutaka i Tomasza Bartla (Vigil Guard) o budowaniu produktów z wykorzystaniem AI',
+      'Po wystąpieniach pizza, networking i after party',
+      '10% zniżki na bilety dla społeczności meet.js przez dedykowany link (ważny do 13 stycznia 2027, godz. 17:30)',
+    ],
+    goals: [
+      'Łączenie developerów i praktyków AI z biznesem w ramach śląskiej i ogólnopolskiej społeczności technologicznej',
+      'Dzielenie się realnymi wdrożeniami AI, strategią oraz praktyką pracy z agentami AI',
+      'Wzajemna promocja wydarzenia oraz dedykowana zniżka 10% dla społeczności meet.js',
+    ],
+    location: 'Katowice, Rawa.Ink',
+    contact: 'https://aiminers.pl/',
+    icon: {
+      type: 'image',
+      src: '/partners/ai-miners.png',
+      alt: 'AI Miners',
+      width: 32,
+      height: 32,
+    },
+    gradient: 'from-orange-500 via-red-500 to-purple-600',
+    specialOffer: {
+      title: '10% zniżki dla społeczności meet.js',
+      description:
+        'Link automatycznie nalicza 10% zniżki na bilety na AI Miners #8 (działa do 13 stycznia 2027, godz. 17:30).',
+      link: 'https://go.aiminers.pl/meetjs10?utm_source=meetjs&utm_medium=community_partner&utm_campaign=ai-miners-8-2027',
+      linkText: 'Kup bilet ze zniżką 10%',
+    },
+  },
+  {
     name: 'AI Engineering Amsterdam 2027',
     website: 'https://aiengineeringamsterdam.com/',
     description:
