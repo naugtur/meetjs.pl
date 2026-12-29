@@ -130,6 +130,20 @@ export const CITIES: City[] = [
     status: 'active',
   },
   {
+    name: 'Opole',
+    href: '/opole',
+    geo: { lat: 50.6751, lng: 17.9213 },
+    pointPosition: {
+      x: 97,
+      y: 185,
+    },
+    textPosition: {
+      x: 101,
+      y: 185,
+    },
+    status: 'coming-soon',
+  },
+  {
     name: 'Poznań',
     href: '/poznan',
     geo: { lat: 52.4064, lng: 16.9252 },
@@ -211,7 +225,6 @@ interface GeoCity {
 export const UNMAPPED_CITY_PAGES: GeoCity[] = [
   { name: 'Gliwice', href: '/gliwice', lat: 50.2945, lng: 18.6714 },
   { name: 'Olsztyn', href: '/olsztyn', lat: 53.7784, lng: 20.4801 },
-  { name: 'Opole', href: '/opole', lat: 50.6751, lng: 17.9213 },
   { name: 'Rzeszów', href: '/rzeszow', lat: 50.0412, lng: 21.9991 },
   { name: 'Zielona Góra', href: '/zielona-gora', lat: 51.9356, lng: 15.5062 },
 ];

@@ -40,10 +40,10 @@ City statuses include:
 
 - **active**: Currently organizing meetups (Białystok, Bielsko-Biała, Gdańsk, Kraków, Łódź, Lublin, Poznań, Warszawa, Wrocław)
 - **new**: Recently launched (Katowice)
-- **coming-soon**: Planning to start meetups soon (none at the moment)
+- **coming-soon**: Planning to start meetups soon (Opole)
 - **paused**: Temporarily inactive (Kielce, Szczecin, Toruń)
 
-City pages that are not shown on the map (Gliwice, Olsztyn, Opole, Rzeszów, Zielona Góra) are listed in `UNMAPPED_CITY_PAGES` in the same file.
+City pages that are not shown on the map (Gliwice, Olsztyn, Rzeszów, Zielona Góra) are listed in `UNMAPPED_CITY_PAGES` in the same file.
 
 ## Discounts & Special Offers: How to Add or Edit
 
