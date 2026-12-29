@@ -249,8 +249,8 @@ Expired promos (past `expiresAt`) are filtered out at render time — `getActive
 
 City pages — `[city].vue` with content from `src/content/cityPages.ts` (unknown slug → 404), hardcoded English copy:
 
-- **Full (10)**: `/bialystok`, `/bielsko-biala`, `/gdansk`, `/katowice`, `/krakow`, `/lodz`, `/lublin`, `/poznan`, `/warszawa`, `/wroclaw` — `CityBanner`, `CityEventSection` (Crossweb events for the city), `CityLocalGroups`, `CityFaq`, `CityOrganizers`, `CityEmail` (subset varies per city); OG image from `OgImage/City.takumi.vue`; `/warszawa` also embeds a LinkedIn post
-- **Placeholder (8)**: `/gliwice`, `/kielce`, `/olsztyn`, `/opole`, `/rzeszow`, `/szczecin`, `/torun`, `/zielona-gora` — static "looking for organizers" text
+- **Full (11)**: `/bialystok`, `/bielsko-biala`, `/gdansk`, `/katowice`, `/krakow`, `/lodz`, `/lublin`, `/opole`, `/poznan`, `/warszawa`, `/wroclaw` — `CityBanner`, `CityEventSection` (Crossweb events for the city), `CityLocalGroups`, `CityFaq`, `CityOrganizers`, `CityEmail` (subset varies per city); OG image from `OgImage/City.takumi.vue`; `/warszawa` also embeds a LinkedIn post
+- **Placeholder (7)**: `/gliwice`, `/kielce`, `/olsztyn`, `/rzeszow`, `/szczecin`, `/torun`, `/zielona-gora` — static "looking for organizers" text
 
 Also: `app/error.vue` renders the 404 page. The navigation lists `/team` and `/sponsors` as `disabled: true` items — those routes do not exist.
 

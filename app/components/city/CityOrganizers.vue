@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import IconGithub from '~icons/fa6-brands/github';
 import IconLinkedin from '~icons/fa6-brands/linkedin';
+import IconGlobe from '~icons/fa6-solid/globe';
 import type { Organizer } from '~~/src/types/organizer';
 
 defineProps<{ city: string; organizers: Organizer[] }>();
@@ -56,6 +57,15 @@ defineProps<{ city: string; organizers: Organizer[] }>();
             >
               <span class="sr-only">GitHub</span>
               <IconGithub />
+            </a>
+            <a
+              v-if="organizer.website"
+              :href="organizer.website"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="sr-only">Website</span>
+              <IconGlobe />
             </a>
           </div>
         </UiCardFooter>

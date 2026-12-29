@@ -4,4 +4,5 @@ export interface Organizer {
   email?: string;
   linkedin?: string;
   gitHub?: string;
+  website?: string;
 }

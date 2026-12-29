@@ -29,6 +29,16 @@ export interface CityPageMetadata {
   twitter?: boolean;
 }
 
+export interface CoverCredit {
+  author: string;
+  /** Page of the original photo (e.g. on Wikimedia Commons) */
+  sourceUrl: string;
+  license: string;
+  licenseUrl: string;
+  /** Changes made to the original, e.g. 'cropped' */
+  changes?: string;
+}
+
 interface CityPageBase {
   slug: string;
   metadata: CityPageMetadata;
@@ -39,6 +49,8 @@ export interface FullCityPage extends CityPageBase {
   /** Name shown in the banner */
   bannerName: string;
   cover: string;
+  /** Attribution shown on the banner (required for CC BY covers) */
+  coverCredit?: CoverCredit;
   /** City name used by Crossweb events (with Polish diacritics) */
   eventsCity: string;
   /** undefined: no section; []: section without links (renders nothing) */
@@ -746,7 +758,60 @@ export const CITY_PAGES: CityPage[] = [
   placeholder('gliwice', 'Gliwice'),
   placeholder('kielce', 'Kielce'),
   placeholder('olsztyn', 'Olsztyn'),
-  placeholder('opole', 'Opole'),
+  {
+    kind: 'full',
+    slug: 'opole',
+    metadata: fullMetadata('Opole', 'Opole'),
+    bannerName: 'Opole',
+    cover: '/city/opole/cover.webp',
+    coverCredit: {
+      author: 'Krzysztof Popławski',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Bridge_on_Zamkowa_Street_over_the_M%C5%82yn%C3%B3wka_Canal,_Opole,_Poland,_March_2024,_KP.jpg',
+      license: 'CC BY 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+      changes: 'cropped and resized',
+    },
+    eventsCity: 'Opole',
+    faq: [
+      {
+        id: '1',
+        question: 'When is the first meet.js Opole?',
+        answer: [
+          "We're preparing the first meetup right now! Follow the organizers on LinkedIn and watch the events section above — the date will be announced there.",
+        ],
+      },
+      {
+        id: '2',
+        question: 'How to become Opole meetup speaker or sponsor?',
+        answer: [
+          "Reach out to one of the organizers on LinkedIn. You can give a talk, host us at your office or help us cover the cost of a venue — we're open to ideas!",
+        ],
+      },
+      {
+        id: '3',
+        question: 'What does it cost to join event?',
+        answer: FREE_EXCEPT_SUMMIT,
+      },
+    ],
+    organizers: {
+      cityLabel: 'Opole',
+      people: [
+        {
+          name: 'Jakub Kubacki',
+          image: '/city/opole/organizers/jakub.webp',
+          linkedin: 'https://www.linkedin.com/in/jakub-kubacki/',
+          gitHub: 'https://github.com/kbcki/',
+          website: 'https://www.kbcki.com/',
+        },
+        {
+          name: 'Adam Maziakowski',
+          image: '/city/opole/organizers/adam.webp',
+          linkedin: 'https://www.linkedin.com/in/maziakowskiadam/',
+        },
+      ],
+    },
+  },
   placeholder('rzeszow', 'Rzeszów'),
   placeholder('szczecin', 'Szczecin'),
   placeholder('torun', 'Toruń'),

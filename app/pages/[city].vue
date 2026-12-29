@@ -64,7 +64,11 @@ if (page.value.kind === 'full') {
   >
     <div class="flex w-full flex-col">
       <template v-if="page.kind === 'full'">
-        <CityBanner :city="page.bannerName" :background="page.cover" />
+        <CityBanner
+          :city="page.bannerName"
+          :background="page.cover"
+          :credit="page.coverCredit"
+        />
         <CityEventSection :city="page.eventsCity" />
         <CityLocalGroups
           v-if="page.localGroups"
