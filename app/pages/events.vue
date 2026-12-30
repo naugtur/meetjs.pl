@@ -39,6 +39,7 @@ const city = computed(() =>
         {{ t('events_page.page_title') }}
       </h1>
       <p class="text-center text-lg">{{ t('events_page.subtitle') }}</p>
+      <EventsFeedLinks :city="city" />
       <EventsAPIPartner />
     </section>
 
