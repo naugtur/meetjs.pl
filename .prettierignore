@@ -14,3 +14,6 @@
 pnpm-lock.yaml
 # output of the former Next.js → Nuxt comparison tooling
 /.parity
+
+# e2e run artifacts
+/.e2e

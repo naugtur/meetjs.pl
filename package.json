@@ -55,6 +55,7 @@
     "typecheck": "nuxt prepare && nuxt typecheck",
     "test": "nuxt prepare && vitest run",
     "test:watch": "nuxt prepare && vitest",
+    "test:e2e": "e2e run",
     "prepare": "husky",
     "prettier": "prettier --write .",
     "tolgee:pull": "tolgee pull",
@@ -85,6 +86,7 @@
     "zod": "^4.6.6"
   },
   "devDependencies": {
+    "@e2e-dev/web": "^0.17.2",
     "@iconify-json/fa-solid": "^1.2.2",
     "@iconify-json/fa6-brands": "^1.2.6",
     "@iconify-json/fa6-regular": "^1.2.4",
@@ -99,6 +101,7 @@
     "@types/node": "^25.6.0",
     "@vue/compiler-sfc": "3.5.43",
     "@vue/test-utils": "2.5.1",
+    "e2e": "^0.26.1",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.7",

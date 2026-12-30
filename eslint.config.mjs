@@ -17,6 +17,7 @@ export default withNuxt(
   },
   {
     ignores: [
+      '.e2e/**',
       '.nuxt/**',
       '.output/**',
       '.data/**',
