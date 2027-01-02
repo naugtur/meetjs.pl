@@ -185,6 +185,8 @@ export const partnerships: Partnership[] = [
       'Jedna z największych konferencji dla developerów w Polsce — 16–18 czerwca 2027 w Krakowie (ICE Kraków). Choć wywodzi się z ekosystemu Java/JVM, obejmuje również ścieżki webowe, architekturę i AI. meet.js jest partnerem medialnym wydarzenia.',
     details: [
       '16–18 czerwca 2027, ICE Kraków Congress Centre, Kraków',
+      'Bilety w sprzedaży na devoxx.pl — cena 1497 zł netto obowiązuje do 31 stycznia 2027',
+      'Call for Papers otwarty do 28 lutego 2027 (zgłoszenia przez devoxx.pl)',
       'Ścieżki obejmujące m.in. technologie webowe, architekturę oprogramowania, cloud i AI',
       'Wzajemna wymiana logo na stronach internetowych oraz promocja w newsletterach, na Discordzie i w social mediach',
     ],

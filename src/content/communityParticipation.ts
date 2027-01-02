@@ -151,7 +151,7 @@ export const COMMUNITY_PARTICIPATION: CommunityItem[] = [
     id: 'devoxx-poland-2027',
     title: 'Devoxx Poland 2027',
     description:
-      'Jedna z największych konferencji developerskich w Polsce wraca do Krakowa 16–18 czerwca 2027 (ICE Kraków). Poza ścieżkami JVM na scenie pojawiają się też tematy webowe, architektura, cloud i praktyczne AI. meet.js jest partnerem medialnym wydarzenia.',
+      'Jedna z największych konferencji developerskich w Polsce wraca do Krakowa 16–18 czerwca 2027 (ICE Kraków). Poza ścieżkami JVM na scenie pojawiają się też tematy webowe, architektura, cloud i praktyczne AI. Bilety są już w sprzedaży — 1497 zł netto do 31 stycznia 2027, a Call for Papers jest otwarty do 28 lutego 2027. meet.js jest partnerem medialnym wydarzenia.',
     url: 'https://devoxx.pl/',
     type: 'collaboration',
     status: 'upcoming',
